@@ -1,9 +1,9 @@
-# Claude Code Latest
+# Side Of My Desk™ Sunday: AI News
 
-Source for the weekly **Claude Code Latest** issue, published at
-https://aiattheedge.github.io/claude-code-weekly/.
+Source for the weekly **Side Of My Desk™ Sunday: AI News** issue page, published at
+https://aiattheedge.github.io/sunday-ai-news/.
 
-**Read it:** [Claude Code Weekly on LinkedIn](https://www.linkedin.com/newsletters/7531751540110508033/) every Sunday at 8 PM ET, or get it by email in [Side Of My Desk™ Sunday: AI News](https://side-of-my-desk.kit.com/df7eef8a14), free.
+**Read it:** [on LinkedIn](https://www.linkedin.com/newsletters/7531751540110508033/) every Sunday at 8 PM ET, or [by email](https://side-of-my-desk.kit.com/df7eef8a14), free.
 
 Current issue: Nov 2 to 9, 2026 (`og-cover-v7.png`, images in `images/2026-11-09/`).
 
