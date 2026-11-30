@@ -1,0 +1,8 @@
+[
+  {"html": "cover.html", "out": "images/2026-11-29/cover.png", "width": 1200, "height": 627},
+  {"html": "og.html", "out": "og-cover-v10.png", "width": 1200, "height": 630},
+  {"html": "banner-1.html", "out": "images/2026-11-29/banner-1.png", "width": 1200, "height": 360},
+  {"html": "banner-2.html", "out": "images/2026-11-29/banner-2.png", "width": 1200, "height": 360},
+  {"html": "banner-3.html", "out": "images/2026-11-29/banner-3.png", "width": 1200, "height": 360},
+  {"html": "banner-4.html", "out": "images/2026-11-29/banner-4.png", "width": 1200, "height": 360}
+]
