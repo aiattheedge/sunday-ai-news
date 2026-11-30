@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Code Latest Nov 15-22: plugin updates of the week</title>
-<meta name="description" content="Plugin changes in Claude Code 2.1.326 to 2.1.330: fail-closed MCP hooks, prompt hook model names, hook checks in /status, install results and safer evals.">
+<title>Claude Code Latest Nov 22-29: plugin updates of the week</title>
+<meta name="description" content="Claude Code 2.1.331 and 2.1.332 plugin updates: skills from MCP servers, the PreSkillShellCommand hook, marketplace auto-update, and Claude Ship.">
 <link rel="canonical" href="https://aiattheedge.github.io/sunday-ai-news/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aiattheedge.github.io/sunday-ai-news/">
-<meta property="og:title" content="Claude Code Latest Nov 15-22: plugin updates of the week">
-<meta property="og:description" content="Plugin changes in Claude Code 2.1.326 to 2.1.330: fail-closed MCP hooks, prompt hook model names, hook checks in /status, install results and safer evals.">
-<meta property="og:image" content="https://aiattheedge.github.io/sunday-ai-news/og-cover-v9.png">
+<meta property="og:title" content="Claude Code Latest Nov 22-29: plugin updates of the week">
+<meta property="og:description" content="Claude Code 2.1.331 and 2.1.332 plugin updates: skills from MCP servers, the PreSkillShellCommand hook, marketplace auto-update, and Claude Ship.">
+<meta property="og:image" content="https://aiattheedge.github.io/sunday-ai-news/og-cover-v10.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Claude Code Latest Nov 15-22: plugin updates of the week">
-<meta name="twitter:description" content="Plugin changes in Claude Code 2.1.326 to 2.1.330: fail-closed MCP hooks, prompt hook model names, hook checks in /status, install results and safer evals.">
-<meta name="twitter:image" content="https://aiattheedge.github.io/sunday-ai-news/og-cover-v9.png">
+<meta name="twitter:title" content="Claude Code Latest Nov 22-29: plugin updates of the week">
+<meta name="twitter:description" content="Claude Code 2.1.331 and 2.1.332 plugin updates: skills from MCP servers, the PreSkillShellCommand hook, marketplace auto-update, and Claude Ship.">
+<meta name="twitter:image" content="https://aiattheedge.github.io/sunday-ai-news/og-cover-v10.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: black editorial page, orange accent, 10-second quick-run list up top, one icon tile per feature. Deliberately single-theme (Claude Code dark). */
@@ -108,139 +108,128 @@ ul.src{padding-left:20px;margin:8px 0}
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="kicker"><i></i> Claude Code · Latest · Nov 15 to Nov 22, 2026</div>
-    <h1>Claude Code <em>plugin</em> updates: <span style="color:var(--orange)">Nov 15 to 22</span></h1>
-    <p class="lede">Five Claude Code releases shipped between Sunday Nov 15 and Sunday Nov 22 (2.1.326, 2.1.327, 2.1.328, 2.1.329 and 2.1.330). I read every changelog entry and kept the ones that touch plugins. Five have a snippet you can copy. The rest are quick notes below.</p>
-    <div class="stats"><span class="chip"><b>5</b> releases read</span><span class="chip"><b>5</b> features</span><span class="chip"><b>5</b> copy-paste snippets</span></div>
+    <div class="kicker"><i></i> Claude Code · Latest · Nov 22 to Nov 29, 2026</div>
+    <h1>Claude Code <em>plugin</em> updates: <span style="color:var(--orange)">Nov 22 to 29</span></h1>
+    <p class="lede">Two Claude Code releases shipped between Sunday Nov 22 and Sunday Nov 29 (2.1.331 and 2.1.332). I read every changelog entry and kept the ones that touch plugins. Four have a snippet you can copy. The rest are quick notes below. This week also has a Special Edition on Claude Ship.</p>
+    <div class="stats"><span class="chip"><b>2</b> releases read</span><span class="chip"><b>4</b> features</span><span class="chip"><b>4</b> copy-paste snippets</span><span class="chip"><b>1</b> Special Edition</span></div>
   </header>
   <section class="tldr" aria-label="Ten second version">
     <h2>The 10-second version</h2>
-    <div class="tl"><span class="n">01</span><code>&quot;onFailure&quot;: &quot;block&quot;</code><button class="copy" type="button" data-t="&quot;onFailure&quot;: &quot;block&quot;">Copy</button></div>
-    <div class="tl"><span class="n">02</span><code>&quot;model&quot;: &quot;haiku&quot;</code><button class="copy" type="button" data-t="&quot;model&quot;: &quot;haiku&quot;">Copy</button></div>
-    <div class="tl"><span class="n">03</span><code>/status</code><button class="copy" type="button" data-t="/status">Copy</button></div>
-    <div class="tl"><span class="n">04</span><code>claude plugin install formatter@my-marketplace --json</code><button class="copy" type="button" data-t="claude plugin install formatter@my-marketplace --json">Copy</button></div>
-    <div class="tl"><span class="n">05</span><code>claude plugin eval . --allow-tools Write Edit &quot;Bash(npm test *)&quot;</code><button class="copy" type="button" data-t="claude plugin eval . --allow-tools Write Edit &quot;Bash(npm test *)&quot;">Copy</button></div>
+    <div class="tl"><span class="n">01</span><code>/docs:pdf report.pdf</code><button class="copy" type="button" data-t="/docs:pdf report.pdf">Copy</button></div>
+    <div class="tl"><span class="n">02</span><code>Skill(mcp__docs__*)</code><button class="copy" type="button" data-t="Skill(mcp__docs__*)">Copy</button></div>
+    <div class="tl"><span class="n">03</span><code>&quot;PreSkillShellCommand&quot;</code><button class="copy" type="button" data-t="&quot;PreSkillShellCommand&quot;">Copy</button></div>
+    <div class="tl"><span class="n">04</span><code>&quot;autoUpdate&quot;: false</code><button class="copy" type="button" data-t="&quot;autoUpdate&quot;: false">Copy</button></div>
   </section>
   <h2 class="toc-h">In this issue</h2>
   <nav class="toc" aria-label="Table of contents">
-    <a href="#f1"><svg><use href="#i-shield"/></svg><div><small>Hooks · Added</small><span>Make an MCP hook fail closed</span></div></a>
-    <a href="#f2"><svg><use href="#i-bolt"/></svg><div><small>Hooks · Changed</small><span>Use a short model name in prompt hooks</span></div></a>
-    <a href="#f3"><svg><use href="#i-hook"/></svg><div><small>Status · Added</small><span>Find hooks that never fire</span></div></a>
-    <a href="#f4"><svg><use href="#i-box"/></svg><div><small>Install · Added</small><span>See when a plugin&#x27;s install command fails</span></div></a>
-    <a href="#f5"><svg><use href="#i-flask"/></svg><div><small>Evals · Changed</small><span>Evals keep their limits over a plugin&#x27;s hook</span></div></a>
+    <a href="#f1"><svg><use href="#i-box"/></svg><div><small>Skills · Added</small><span>Use skills from your MCP servers</span></div></a>
+    <a href="#f2"><svg><use href="#i-shield"/></svg><div><small>Permissions · Added</small><span>Ask before a server&#x27;s skill loads</span></div></a>
+    <a href="#f3"><svg><use href="#i-hook"/></svg><div><small>Hooks · Added</small><span>Block risky shell commands inside skills</span></div></a>
+    <a href="#f4"><svg><use href="#i-bolt"/></svg><div><small>Marketplaces · Changed</small><span>Managed marketplaces will auto-update</span></div></a>
+    <a href="#special"><svg><use href="#i-play"/></svg><div><small>Special Edition</small><span>Claude Ship and the approval bottleneck</span></div></a>
     <a href="#also"><svg><use href="#i-list"/></svg><div><small>Quick notes</small><span>Also this week</span></div></a>
     <a href="#install"><svg><use href="#i-plug"/></svg><div><small>Start here</small><span>How to install a plugin</span></div></a>
     <a href="#safe"><svg><use href="#i-shield"/></svg><div><small>Read first</small><span>Stay safe</span></div></a>
   </nav>
   <article class="feature" id="f1">
-    <div class="fhead"><div class="icon"><svg><use href="#i-shield"/></svg></div>
-    <div><div class="cat">Hooks <span class="tag new">ADDED · v2.1.328 · NOV 19</span></div><h3>Make an MCP hook fail closed</h3></div></div>
-    <p class="hook">What if the server behind your safety hook goes down?</p>
-    <div class="badges"><span class="badge"><b>Time</b> 10 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> hook authors</span></div>
-    <div class="row"><b>What</b><div>A hook is a small check that runs at a set moment, like before a tool runs. An mcp_tool hook asks a tool on an MCP server to do the check. An MCP server is a helper program that gives Claude extra tools. Before 2.1.328, if that server was down or its tool failed, the action went ahead. Now you can set onFailure to block on these hooks too.</div></div>
-    <div class="row"><b>Why</b><div>A safety check that quietly lets everything through is worse than no check. With block set, a broken check stops the action instead.</div></div>
-    <div class="row"><b>Needs</b><div>Version 2.1.328 or later for mcp_tool hooks. Command and HTTP hooks have had it since 2.1.295 (docs). Also in 2.1.329: in Code Mode, a PreToolUse hook that errors no longer refuses the call by itself, so set block there too.</div></div>
-    <div class="path">Save in .claude/settings.json (my example, built from the docs&#x27; mcp_tool example; my_server and security_scan are the docs&#x27; sample names):</div>
-    <div class="codebox"><pre>{
-  &quot;hooks&quot;: {
-    &quot;PreToolUse&quot;: [
-      {
-        &quot;matcher&quot;: &quot;Write|Edit&quot;,
-        &quot;hooks&quot;: [
-          {
-            &quot;type&quot;: &quot;mcp_tool&quot;,
-            &quot;server&quot;: &quot;my_server&quot;,
-            &quot;tool&quot;: &quot;security_scan&quot;,
-            &quot;input&quot;: { &quot;file_path&quot;: &quot;${tool_input.file_path}&quot; },
-            &quot;onFailure&quot;: &quot;block&quot;
-          }
-        ]
-      }
-    ]
-  }
-}</pre></div>
-    <div class="check"><b>Did it work?</b> Turn the server off in /mcp, then ask Claude to edit a file. The edit should be blocked, not allowed.</div>
+    <div class="fhead"><div class="icon"><svg><use href="#i-box"/></svg></div>
+    <div><div class="cat">Skills <span class="tag new">ADDED · v2.1.332 · NOV 25</span></div><h3>Use skills from your MCP servers</h3></div></div>
+    <p class="hook">What if your tools could teach Claude how to use them?</p>
+    <div class="badges"><span class="badge"><b>Time</b> 5 min</span><span class="badge"><b>Level</b> beginner</span><span class="badge"><b>For</b> anyone with MCP servers</span></div>
+    <div class="row"><b>What</b><div>A skill is a saved set of steps that Claude can follow. An MCP server is a helper program that gives Claude extra tools. Now an MCP server can also hand Claude skills. They show in the / menu with the server&#x27;s name in front, like server:skill. This is a public beta.</div></div>
+    <div class="row"><b>Why</b><div>The know-how lives next to the tool. When the server&#x27;s owner fixes a skill, everyone who uses that server gets the fix.</div></div>
+    <div class="row"><b>Needs</b><div>The changelog adds it in 2.1.332. The docs say v2.1.331 or later. It also needs a newer model and a direct connection to Anthropic. It does not work in claude -p, cloud sessions or GitHub Actions (docs). Team and Enterprise admins must turn it on first.</div></div>
+    <div class="path">At the Claude Code prompt (from the docs; docs is a server name and pdf is its skill):</div>
+    <div class="codebox"><pre>/docs:pdf report.pdf</pre></div>
+    <div class="check"><b>Did it work?</b> Type / and look for names with a colon, like docs:pdf. You can also run /skills.</div>
   </article>
   <article class="feature" id="f2">
-    <div class="fhead"><div class="icon"><svg><use href="#i-bolt"/></svg></div>
-    <div><div class="cat">Hooks <span class="tag new">CHANGED · v2.1.330 · NOV 20</span></div><h3>Use a short model name in prompt hooks</h3></div></div>
-    <p class="hook">Want a fast, cheap model to judge your hook?</p>
-    <div class="badges"><span class="badge"><b>Time</b> 5 min</span><span class="badge"><b>Level</b> beginner</span><span class="badge"><b>For</b> hook authors</span></div>
-    <div class="row"><b>What</b><div>A prompt hook asks a model a yes or no question, like &quot;Is the work done?&quot;. Its model field picks which model answers. Since 2.1.330, that field takes short names such as haiku or sonnet, not just full model IDs.</div></div>
-    <div class="row"><b>Why</b><div>A short name is easier to read and to share. You don&#x27;t have to update a long ID each time a new model comes out.</div></div>
-    <div class="row"><b>Needs</b><div>Version 2.1.330 or later. Without a model, the hook uses the model Claude Code picks for background work (docs).</div></div>
-    <div class="path">Save in .claude/settings.json (the docs&#x27; Stop prompt hook; the model line is my addition):</div>
+    <div class="fhead"><div class="icon"><svg><use href="#i-shield"/></svg></div>
+    <div><div class="cat">Permissions <span class="tag new">ADDED · v2.1.332 · NOV 25</span></div><h3>Ask before a server&#x27;s skill loads</h3></div></div>
+    <p class="hook">Should a server be able to change what Claude does, without you seeing it?</p>
+    <div class="badges"><span class="badge"><b>Time</b> 5 min</span><span class="badge"><b>Level</b> beginner</span><span class="badge"><b>For</b> security-minded users</span></div>
+    <div class="row"><b>What</b><div>A server can change its skills at any time. A permission rule tells Claude Code what to allow, ask about or deny. The rule Skill(mcp__docs__*) covers every skill from the server named docs. Put it under ask, and you see a prompt each time Claude loads one.</div></div>
+    <div class="row"><b>Why</b><div>Skills can tell Claude to run code. An ask rule keeps you in the loop, even in auto mode.</div></div>
+    <div class="row"><b>Needs</b><div>Skill(mcp__docs__*) rules need v2.1.331 or later (docs). To block a server&#x27;s skills, use the same rule under deny.</div></div>
+    <div class="path">Save in .claude/settings.json (my example; the rule is copied from the docs):</div>
     <div class="codebox"><pre>{
-  &quot;hooks&quot;: {
-    &quot;Stop&quot;: [
-      {
-        &quot;hooks&quot;: [
-          {
-            &quot;type&quot;: &quot;prompt&quot;,
-            &quot;prompt&quot;: &quot;Check if all tasks are complete. If not, respond with {\&quot;ok\&quot;: false, \&quot;reason\&quot;: \&quot;what remains to be done\&quot;}.&quot;,
-            &quot;model&quot;: &quot;haiku&quot;
-          }
-        ]
-      }
-    ]
+  &quot;permissions&quot;: {
+    &quot;ask&quot;: [&quot;Skill(mcp__docs__*)&quot;]
   }
 }</pre></div>
-    <div class="check"><b>Did it work?</b> Ask Claude for a small task. When it stops, the hook should check the work, and Claude keeps going if something is left.</div>
+    <div class="check"><b>Did it work?</b> Ask Claude to use one of that server&#x27;s skills. You should see a prompt first.</div>
   </article>
   <article class="feature" id="f3">
     <div class="fhead"><div class="icon"><svg><use href="#i-hook"/></svg></div>
-    <div><div class="cat">Status <span class="tag new">ADDED · v2.1.327 · NOV 17</span></div><h3>Find hooks that never fire</h3></div></div>
-    <p class="hook">Is one of your hooks watching for a tool name that doesn&#x27;t exist?</p>
-    <div class="badges"><span class="badge"><b>Time</b> 2 min</span><span class="badge"><b>Level</b> beginner</span><span class="badge"><b>For</b> anyone with hooks or plugins</span></div>
-    <div class="row"><b>What</b><div>A matcher tells a hook which tools to watch. One typo and the hook never runs, with no error. Since 2.1.327, /status lists hook matchers that never match. It also lists broken agent, skill, command and output style files, an unavailable sandbox, ignored permission settings and keybinding errors.</div></div>
-    <div class="row"><b>Why</b><div>A check that never runs gives you a false sense of safety. Now one command shows it.</div></div>
-    <div class="row"><b>Needs</b><div>Version 2.1.327 or later.</div></div>
-    <div class="path">In a Claude Code session:</div>
-    <div class="codebox"><pre>/status</pre></div>
-    <div class="check"><b>Did it work?</b> If something is wrong, /status names it. Fix the matcher or file, then run /status again.</div>
+    <div><div class="cat">Hooks <span class="tag new">ADDED · v2.1.332 · NOV 25</span></div><h3>Block risky shell commands inside skills</h3></div></div>
+    <p class="hook">Did you know a skill can run shell commands before Claude even reads it?</p>
+    <div class="badges"><span class="badge"><b>Time</b> 15 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> hook authors</span></div>
+    <div class="row"><b>What</b><div>A hook is a small check that runs at a set moment. Some skills run a shell command as they load, to pull in fresh facts. These are called injected commands. PreToolUse hooks never saw them. The new PreSkillShellCommand hook does. It can block a command, and the skill still loads without that output.</div></div>
+    <div class="row"><b>Why</b><div>Now one safety script can guard both normal tool calls and skill commands. Set onFailure to block so a broken check stops the command.</div></div>
+    <div class="row"><b>Needs</b><div>v2.1.332 or later. Update first: v2.1.331 shows a warning dialog at start if your settings name this hook (docs). The block-rm.sh script is the docs&#x27; example from How a hook resolves.</div></div>
+    <div class="path">Save in .claude/settings.json on macOS or Linux (from the docs):</div>
+    <div class="codebox"><pre>{
+  &quot;hooks&quot;: {
+    &quot;PreSkillShellCommand&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Bash|PowerShell&quot;,
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh&quot;, &quot;args&quot;: [], &quot;onFailure&quot;: &quot;block&quot; }
+        ]
+      }
+    ]
+  }
+}</pre></div>
+    <div class="check"><b>Did it work?</b> The docs&#x27; test: make a hook-test skill whose one line runs echo &#x27;rm -rf&#x27;, then type /hook-test. You should see a &quot;Not run in /hook-test&quot; line.</div>
   </article>
   <article class="feature" id="f4">
-    <div class="fhead"><div class="icon"><svg><use href="#i-box"/></svg></div>
-    <div><div class="cat">Install <span class="tag new">ADDED · v2.1.330 · NOV 20</span></div><h3>See when a plugin&#x27;s install command fails</h3></div></div>
-    <p class="hook">Does your setup script know when a plugin install half worked?</p>
-    <div class="badges"><span class="badge"><b>Time</b> 10 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> platform teams</span></div>
-    <div class="row"><b>What</b><div>Some marketplaces run a command to install a plugin. With --json, claude plugin install prints one JSON object on the last line. Since 2.1.330 it has two new fields. commandPrinted is true when the install worked but the command wrote to stderr, the error stream. commandFailed is true when the command exited with an error, was killed or timed out.</div></div>
-    <div class="row"><b>Why</b><div>A script can now tell a clean install from a noisy one or a failed one, without reading the screen.</div></div>
-    <div class="row"><b>Needs</b><div>Version 2.1.330 for the two fields. --json needs 2.1.268 or later. Parse only the last line of output (docs).</div></div>
-    <div class="path">In your shell or setup script (my example; formatter@my-marketplace is the docs&#x27; sample plugin):</div>
-    <div class="codebox"><pre>claude plugin install formatter@my-marketplace --json</pre></div>
-    <div class="check"><b>Did it work?</b> Read the last line. Look for outcome, then commandPrinted or commandFailed when the source runs a command.</div>
+    <div class="fhead"><div class="icon"><svg><use href="#i-bolt"/></svg></div>
+    <div><div class="cat">Marketplaces <span class="tag new">CHANGE COMING · v2.1.331 · NOV 23</span></div><h3>Managed marketplaces will auto-update</h3></div></div>
+    <p class="hook">Are your team&#x27;s plugins about to start updating on their own?</p>
+    <div class="badges"><span class="badge"><b>Time</b> 5 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> admins</span></div>
+    <div class="row"><b>What</b><div>A marketplace is a store of plugins. Admins can list stores for everyone in managed settings, under extraKnownMarketplaces. The 2.1.331 notes say a release on or after Nov 30, 2026 will make those stores auto-update by default. To keep one still, set autoUpdate to false on its entry.</div></div>
+    <div class="row"><b>Why</b><div>Auto-update brings fixes fast. But some teams want to test a plugin before it changes for everyone.</div></div>
+    <div class="row"><b>Needs</b><div>The change lands in a future release, on or after Nov 30, 2026. The autoUpdate field already exists (docs).</div></div>
+    <div class="path">Save in your managed settings file (my example, built from the docs&#x27; acme-tools entry):</div>
+    <div class="codebox"><pre>{
+  &quot;extraKnownMarketplaces&quot;: {
+    &quot;acme-tools&quot;: {
+      &quot;source&quot;: {
+        &quot;source&quot;: &quot;github&quot;,
+        &quot;repo&quot;: &quot;acme-corp/claude-plugins&quot;
+      },
+      &quot;autoUpdate&quot;: false
+    }
+  }
+}</pre></div>
+    <div class="check"><b>Did it work?</b> Run /status. Its Marketplace auto-update row names managed stores that don&#x27;t auto-update, and why.</div>
   </article>
-  <article class="feature" id="f5">
-    <div class="fhead"><div class="icon"><svg><use href="#i-flask"/></svg></div>
-    <div><div class="cat">Evals <span class="tag new">CHANGED · v2.1.327 · NOV 17</span></div><h3>Evals keep their limits over a plugin&#x27;s hook</h3></div></div>
-    <p class="hook">Could a plugin&#x27;s own hook sneak past your test limits?</p>
-    <div class="badges"><span class="badge"><b>Time</b> 10 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> plugin authors</span></div>
-    <div class="row"><b>What</b><div>claude plugin eval runs your plugin against test cases and scores the results. A run only allows the tools you grant. A permission hook can answer allow or deny for a tool call. Since 2.1.327, the eval&#x27;s deny rules win over a plugin&#x27;s permission hook. The report also flags calls the hook let through.</div></div>
-    <div class="row"><b>Why</b><div>Your scores now come from the limits you set, not from what the plugin allowed itself.</div></div>
-    <div class="row"><b>Needs</b><div>Version 2.1.327 or later. A Bash grant runs under the sandbox. Only evaluate plugins you trust (docs).</div></div>
-    <div class="path">In your shell, from the plugin folder (from the docs):</div>
-    <div class="codebox"><pre>claude plugin eval . --allow-tools Write Edit &quot;Bash(npm test *)&quot;</pre></div>
-    <div class="check"><b>Did it work?</b> Look in the report for any call the plugin&#x27;s hook let through. A flagged call is one to review.</div>
-  </article>
+  <section class="band" id="special">
+    <h2>Special Edition: Claude Ship and the approval bottleneck</h2>
+    <p><b>When AI writes the code, who approves it?</b></p>
+    <p>On Nov 23, 2026, Anthropic launched Claude Ship. It is a set of three agents for GitHub pull requests. A pull request (PR) is a change someone asks to merge into shared code.</p>
+    <p>Code Review looks for bugs and security holes and posts findings on the lines concerned. It is generally available. PR Steward works on failing checks, merge conflicts and review comments, and pushes fixes. Claude Approvals checks each PR against an approval policy that your team writes. Both are in public beta.</p>
+    <p>The policy is a file in the repo, .claude/approvals.yml. It can say how many people must approve changes to a path, and where Claude may approve on its own. Anthropic says to start in observe mode, where the check only reports what the policy would decide.</p>
+    <p>Two limits matter. PR Steward is designed not to approve or merge. And your GitHub branch rules still decide what merges. If you use auto-merge with a policy that needs no person, a change can merge with no one acting (docs).</p>
+    <p>It is for Team and Enterprise plans, on GitHub only, billed by token use. You can also run /ship in Claude Code on your own change.</p>
+    <p>Try this week: turn on Code Review for one repo, then write a policy file and leave it in observe mode. Compare its calls to your reviewers&#x27; calls.</p>
+    <p class="fine">The full video is on my YouTube channel, AI At The Edge. Every product fact here is from Anthropic's own Claude Ship pages, listed in Sources.</p>
+  </section>
   <section class="band" id="also">
     <h2>Also this week</h2>
     <ul class="src">
-      <li><b>2.1.326:</b> a hook's <code>"decision": "block"</code> now holds in more cases. A hook that always prints one may start blocking calls, so check yours.</li>
-      <li><b>2.1.326:</b> enabled plugins that were refused for a bad <code>plugin.json</code> display field, such as <code>author</code>, now load with their hooks and MCP servers. <code>/plugin</code> and <code>claude plugin list</code> note the ignored field. Admins should check the plugins they deploy.</li>
-      <li><b>2.1.326:</b> uninstalling a plugin also deletes the files unpacked from its MCP bundles (<code>.mcpb</code>, <code>.dxt</code>), unless another plugin uses them.</li>
-      <li><b>2.1.326:</b> <code>/plugin</code> uninstall, remove and switch questions now use the arrow keys and Enter. <code>y</code>, <code>n</code> and <code>u</code> no longer answer them.</li>
-      <li><b>2.1.326:</b> plugin and marketplace requests now fail after 25 seconds when <code>ALL_PROXY</code> is the only proxy and it never answers.</li>
-      <li><b>2.1.326:</b> hook failures show in red and blocks in yellow, with the reason under them. A PreToolUse hook that exits 127 now says its check may not have run.</li>
-      <li><b>2.1.327:</b> a plugin's agent is no longer dropped when you resume from the <code>--resume</code> picker, and <code>--agents</code> survive a plugin reload. Restarted background subagents wait for plugins to load.</li>
-      <li><b>2.1.327:</b> removing a marketplace now warns that its plugins' settings and saved data are deleted. Failing SubagentStop, SessionEnd, CwdChanged and FileChanged hooks now show an error.</li>
-      <li><b>2.1.328:</b> managed PostToolUse hooks no longer fire for calls refused before they ran. Apps that embed Claude Code can switch on the policy plugin's <code>allowManagedModsOnly</code> option.</li>
-      <li><b>2.1.328:</b> fixes in <code>/plugin</code>: holding Enter no longer turns off several plugins, and it no longer asks to uninstall the wrong one. A plugin's toast no longer shows another plugin's text.</li>
-      <li><b>2.1.329:</b> the trust dialog now says where a folder's hooks are declared. <code>/status</code> has a "Marketplace auto-update" row naming managed marketplaces that don't auto-update, and why.</li>
-      <li><b>2.1.329:</b> cloud sessions retry plugins that failed to download at startup. A removed plugin's MCP server no longer stays connected in headless sessions.</li>
-      <li><b>2.1.330:</b> plugins no longer go missing from the installed list when several <code>claude plugin</code> commands run at once. <code>/mcp</code> now lists plugin servers under "Plugin MCPs".</li>
-      <li><b>2.1.330:</b> a plugin with errors now shows them first in <code>/plugin</code>. Cloud sessions show a notice when a plugin marketplace's repository isn't one of the session's.</li>
-      <li><b>2.1.330:</b> environment variables written by a SessionStart hook are kept with <code>claude -p --continue</code>. <code>claude plugin validate</code> no longer wrongly warns about a mod's <code>AbovePrompt</code> hook in VS Code.</li>
+      <li><b>2.1.331:</b> plugin manifests can list <code>optionalDependencies</code>. These plugins install with the plugin that lists them, and you can turn them off or remove them on their own. The docs don't show the format yet.</li>
+      <li><b>2.1.331:</b> a <code>PermissionDenied</code> hook's <code>retry: true</code> now tells Claude to make the refused call again only if you asked for that call.</li>
+      <li><b>2.1.331:</b> the plugin auto-update notice now names plugins it newly installs as dependencies, apart from updated plugins.</li>
+      <li><b>2.1.331:</b> an interrupted or failed plugin update no longer leaves a half-copied plugin that loads with parts missing.</li>
+      <li><b>2.1.331:</b> <code>claude plugin install</code>, <code>marketplace add</code> and similar commands no longer hang with no output when managed settings need an approval that can't be asked for.</li>
+      <li><b>2.1.331:</b> PermissionRequest hooks now save <code>Skill(name:*)</code> allow rules outside local settings. Stop hooks that read the transcript now see the last reply in Claude Desktop, and SubagentStop hooks wait for it too.</li>
+      <li><b>2.1.331:</b> on Windows, file writes on FAT32 and exFAT drives no longer ask every time in some plugin sessions. A hook's reason to stop a forked skill no longer shows twice.</li>
+      <li><b>2.1.332:</b> a PreToolUse hook's reason for asking now shows on terminal Read, Grep, Glob, Edit and Write prompts.</li>
+      <li><b>2.1.332:</b> fixed freezes when a hook prints output without end, or when a hook blocks or fails with a very large log. Text over about 50,000 characters is now shortened.</li>
+      <li><b>2.1.332:</b> the plugin "not cached" error now points to <code>/reload-plugins</code>. Leftover <code>temp_*</code> folders no longer pile up in the plugin cache.</li>
+      <li><b>2.1.332:</b> <code>claude plugin marketplace add</code> on Windows waits and tries again when a program such as a virus scanner briefly holds the files. VS Code's Manage plugins shows each plugin's installed version.</li>
+      <li><b>2.1.332:</b> <code>computer-use</code> is now a reserved skill name on Macs with computer use on. A skill or command with that name stops loading, and a notice says to rename it.</li>
     </ul>
   </section>
   <section class="band" id="install">
@@ -251,24 +240,27 @@ ul.src{padding-left:20px;margin:8px 0}
   </section>
   <section class="band safe" id="safe">
     <h2>Stay safe</h2>
-    <p style="margin:0">Plugins run code on your computer, with access to your files and shell. Hooks run with your own user permissions. A safety hook should fail closed: set onFailure to block. Only evaluate or install plugins you trust.</p>
+    <p style="margin:0">Plugins run code on your computer, with access to your files and shell. Skills from an MCP server can change at any time, so add only servers you trust. A safety hook should fail closed: set onFailure to block.</p>
   </section>
   <section class="ask">
     <h2>Which of these would save <em>your team</em> the most time?</h2>
     <p class="blurb">Tell me in the comments.</p>
   </section>
   <section class="fine">
-    <p>Covers releases dated Sun Nov 15 to Sun Nov 22, 2026 (2.1.326, 2.1.327, 2.1.328, 2.1.329 and 2.1.330). Time and level badges are my own estimates. I did not run these snippets myself. They come from Anthropic&#x27;s Claude Code changelog and docs, except the fail-closed MCP hook, the model line and the install command, which are my examples built from the docs.</p>
+    <p>Covers releases dated Sun Nov 22 to Sun Nov 29, 2026 (2.1.331 and 2.1.332). Time and level badges are my own estimates. I did not run these snippets myself. They come from Anthropic&#x27;s Claude Code changelog and docs, except the settings wrappers in cards 2 and 4, which are my examples built from the docs.</p>
     <b>Sources</b>
     <ul class="src">
-      <li><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog (2.1.326 to 2.1.330)</a></li>
-      <li><a href="https://code.claude.com/docs/en/hooks">Hooks reference (MCP tool hooks, onFailure, prompt hooks)</a></li>
-      <li><a href="https://code.claude.com/docs/en/hooks-guide">Hooks guide (Stop prompt hook)</a></li>
-      <li><a href="https://code.claude.com/docs/en/plugins/cli-reference">Plugin CLI reference (plugin install --json)</a></li>
-      <li><a href="https://code.claude.com/docs/en/plugin-evals">Plugin evals (grant tools)</a></li>
+      <li><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog (2.1.331 and 2.1.332)</a></li>
+      <li><a href="https://code.claude.com/docs/en/mcp">MCP: use skills from MCP servers</a></li>
+      <li><a href="https://code.claude.com/docs/en/hooks">Hooks reference (PreSkillShellCommand, onFailure)</a></li>
       <li><a href="https://code.claude.com/docs/en/skills">Skills</a></li>
+      <li><a href="https://code.claude.com/docs/en/settings-reference">Settings reference (extraKnownMarketplaces, autoUpdate)</a></li>
       <li><a href="https://code.claude.com/docs/en/plugins/dependencies">Plugin dependencies</a></li>
+      <li><a href="https://code.claude.com/docs/en/plugin-evals">Plugin evals</a></li>
       <li><a href="https://code.claude.com/docs/en/plugins/components">Add components to a plugin</a></li>
+      <li><a href="https://code.claude.com/docs/en/plugins/cli-reference">Plugin CLI reference</a></li>
+      <li><a href="https://code.claude.com/docs/en/claude-ship">Claude Ship docs</a></li>
+      <li><a href="https://claude.com/resources/articles/introducing-claude-ship">Introducing Claude Ship (Anthropic)</a></li>
     </ul>
   </section>
 </div>
@@ -290,5 +282,3 @@ document.querySelectorAll('button.copy[data-t]').forEach(function(b){
   wire(b,function(){return b.getAttribute('data-t')},function(){return b.previousElementSibling});
 });
 </script>
-</body>
-</html>
