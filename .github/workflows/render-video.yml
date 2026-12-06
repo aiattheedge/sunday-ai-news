@@ -145,3 +145,30 @@ jobs:
             echo "Created draft release $DATE"
           fi
           echo "- Release: \`$DATE\` (draft until published)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload to YouTube
+        # Private upload marked as AI-altered content, from video/youtube-DATE.json. Runs only when the
+        # repo variable YOUTUBE_UPLOAD_ENABLED is true and that file exists, and never twice for a date:
+        # the video id is kept on the release as youtube.json. Ian makes the video public.
+        if: steps.pick.outputs.mode == 'render' && vars.YOUTUBE_UPLOAD_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATE: ${{ steps.pick.outputs.date }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_AUDITED: ${{ vars.YOUTUBE_AUDITED }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/video/$DATE"
+          if [ ! -f "video/youtube-$DATE.json" ]; then
+            echo "::notice::No video/youtube-$DATE.json, so the video was not uploaded to YouTube."
+            exit 0
+          fi
+          if gh release view "$DATE" --json assets --jq '.assets[].name' | grep -qx youtube.json; then
+            echo "::notice::Release $DATE already has youtube.json; not uploading again."
+            exit 0
+          fi
+          python3 scripts/video/youtube_upload.py --date "$DATE" --video "$dir/claude-code-latest-$DATE.mp4" \
+            --captions "$dir/captions.srt" --out "$dir/youtube.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          gh release upload "$DATE" "$dir/youtube.json" --clobber
