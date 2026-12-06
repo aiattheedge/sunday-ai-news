@@ -12,6 +12,7 @@ Current issue: Nov 2 to 9, 2026 (`og-cover-v7.png`, images in `images/2026-11-09
 | `index.html`, `og-cover-v*.png` | The current issue page and its social images |
 | `.github/workflows/render-images.yml` | Renders cover and banner PNGs from `render/<date>/jobs.json` |
 | `.github/workflows/render-video.yml` | Turns a spoken script into an AI video of Ian (below) |
+| `.github/workflows/youtube-upload.yml` | Checks YouTube metadata and uploads a rendered video by hand (below) |
 | `video/` | Video config, weekly scripts and a sample |
 | `scripts/` | Code for both workflows |
 | `tests/` | Unit and end-to-end tests for the video step |
@@ -136,6 +137,45 @@ same script within 24 hours reuses the same HeyGen video (the request carries an
 | `disclosure.label_text` | `AI-generated` | On-screen label |
 | `end_card.lines` | see file | End card text; first line is the title |
 | `layout.twin_width` / `twin_max_height` / `margin_px` | `0.30` / `0.50` / `40` | Twin size and corner margin when a video has slides |
+
+### Upload to YouTube
+
+After a render, **Render video** uploads the MP4 and captions to YouTube with the Data API when
+the repo variable `YOUTUBE_UPLOAD_ENABLED` is `true` and `video/youtube-YYYY-MM-DD.json` exists:
+
+```json
+{
+  "title": "Claude Code Latest: ...",
+  "description": "This video is AI-generated from my own script. ...",
+  "tags": ["claude code", "ai agents"],
+  "category_id": "28",
+  "publish_at": "2026-12-14T01:00:00Z"
+}
+```
+
+- Every upload is **private**, declared as altered or synthetic content, and not made for kids.
+- The description must say AI-generated in its first 300 characters. Title up to 100 characters,
+  tags up to 500 in all, no `<` or `>`.
+- YouTube keeps uploads from an API project that hasn't passed its compliance audit private. Until
+  then Ian makes each video public in YouTube Studio. Once the audit passes, set the variable
+  `YOUTUBE_AUDITED` to `true` and `publish_at` schedules the video.
+- The video id is saved on the release as `youtube.json`, so a date is never uploaded twice.
+  Delete that asset to upload again.
+- **YouTube upload > Run workflow** uploads from an existing draft release (dry-run by default).
+  A push of a metadata file runs the same checks.
+
+One-time setup (Ian):
+
+1. In Google Cloud, a project with the **YouTube Data API v3** enabled.
+2. An OAuth consent screen (External) with the scope `youtube.force-ssl`, published **In
+   production**. In Testing, Google expires the refresh token after 7 days.
+3. An OAuth client of type **Desktop app**; download its JSON.
+4. On your computer, sign in once as the AI At The Edge channel and send the token straight into
+   the repo secret:
+   `python3 scripts/video/youtube_auth.py client_secret.json | gh secret set YOUTUBE_REFRESH_TOKEN -R aiattheedge/sunday-ai-news`
+5. Repo secrets `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET` from the same client, then the
+   variable `YOUTUBE_UPLOAD_ENABLED` = `true`.
+6. To lift the private lock, submit the YouTube API Services audit form for the project.
 
 ### Running locally
 

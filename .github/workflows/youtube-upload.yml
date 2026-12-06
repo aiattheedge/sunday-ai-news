@@ -1,0 +1,78 @@
+name: YouTube upload
+# Checks YouTube metadata files, and uploads a rendered video from its draft release by hand.
+# Render video also uploads on its own after a render when YOUTUBE_UPLOAD_ENABLED is true.
+# Uploads are always private and marked as AI-altered content; Ian makes them public.
+on:
+  push:
+    branches: [main]
+    paths: ["video/youtube-*.json"]
+  pull_request:
+    paths:
+      - "video/youtube-*.json"
+      - "scripts/video/youtube_*.py"
+      - "tests/test_youtube.py"
+      - ".github/workflows/youtube-upload.yml"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Issue date of the release, e.g. 2026-12-13"
+        required: true
+      mode:
+        description: "dry-run checks the metadata and the release. upload sends the video to YouTube (private)."
+        type: choice
+        options: [dry-run, upload]
+        default: dry-run
+permissions:
+  contents: write
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+jobs:
+  youtube:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unit tests
+        run: python3 -m unittest tests.test_youtube -v
+
+      - name: Check metadata files
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          for f in video/youtube-*.json; do
+            [ -e "$f" ] || continue
+            date=$(basename "$f" .json); date=${date#youtube-}
+            # A file for a date already published can't pass the future publish_at check; skip past dates.
+            if [[ "$date" < "$(date -u +%F)" ]]; then continue; fi
+            echo "== $f"
+            python3 scripts/video/youtube_upload.py --date "$date" --dry-run
+          done
+
+      - name: Upload from the release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATE: ${{ inputs.date }}
+          MODE: ${{ inputs.mode }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_AUDITED: ${{ vars.YOUTUBE_AUDITED }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo "::error::date must be YYYY-MM-DD"; exit 1; fi
+          dir="$RUNNER_TEMP/yt"; mkdir -p "$dir"
+          if gh release view "$DATE" --json assets --jq '.assets[].name' | grep -qx youtube.json; then
+            echo "::notice::Release $DATE already has youtube.json, so it is already on YouTube. Delete that asset to upload again."
+            exit 0
+          fi
+          gh release download "$DATE" --dir "$dir" --pattern "claude-code-latest-$DATE.mp4" --pattern captions.srt
+          args=(--date "$DATE" --video "$dir/claude-code-latest-$DATE.mp4" --captions "$dir/captions.srt" --out "$dir/youtube.json")
+          if [ "$MODE" = "upload" ]; then
+            python3 scripts/video/youtube_upload.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+            gh release upload "$DATE" "$dir/youtube.json" --clobber
+          else
+            python3 scripts/video/youtube_upload.py "${args[@]}" --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
