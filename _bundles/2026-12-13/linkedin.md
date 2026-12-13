@@ -35,8 +35,6 @@ https://side-of-my-desk.kit.com/df7eef8a14
 
 ## Promo post
 
-Leads with one standout feature (Ian's Nov 4 request). Regular week, no video, so no #GenAI. Ian pastes it and posts it himself.
-
 One change this week I like: a Claude Code hook that runs in the background no longer fails in silence.
 
 That's one of 5 Claude Code releases from Dec 5 to Dec 13. I pulled out the plugin changes, with snippets you can copy: one-step installs, background hooks, HTTP hooks in the sandbox, hidden MCP secrets and a fixed validate. Which would help your team most?
