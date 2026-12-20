@@ -34,6 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+
       - name: Unit tests
         run: python3 -m unittest tests.test_long_form_short -v
 
@@ -66,7 +69,6 @@ jobs:
           SOMD_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SOMD_YOUTUBE_REFRESH_TOKEN }}
         run: |
           set -euo pipefail
-          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
           dir="$RUNNER_TEMP/long/$DATE"; mkdir -p "$dir"
           gh release download "$DATE" -p "claude-code-latest-$DATE.mp4" -p captions.srt -D "$dir" --clobber
           flags=()
