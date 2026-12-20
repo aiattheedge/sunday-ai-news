@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Side Of My Desk™ Sunday: AI News #2: Plugins from git, skills in the background</title>
-<meta name="description" content="Claude Code 2.1.333 to 2.1.337 plugin updates: install plugins from a git address, background skills, claude mcp add --web and a stricter plugin validate.">
+<title>AI News: Claude Code #4: MCP events and hooks that see images</title>
+<meta name="description" content="Claude Code 2.1.347 to 2.1.353 plugin updates: MCP event subscriptions, image attachments in hooks, MCP tool permission rules and disableAllHooks.">
 <link rel="canonical" href="https://aiattheedge.github.io/sunday-ai-news/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aiattheedge.github.io/sunday-ai-news/">
-<meta property="og:title" content="Side Of My Desk™ Sunday: AI News #2: Plugins from git, skills in the background">
-<meta property="og:description" content="Claude Code 2.1.333 to 2.1.337 plugin updates: install plugins from a git address, background skills, claude mcp add --web and a stricter plugin validate.">
-<meta property="og:image" content="https://aiattheedge.github.io/sunday-ai-news/og-cover-v12.png">
+<meta property="og:title" content="AI News: Claude Code #4: MCP events and hooks that see images">
+<meta property="og:description" content="Claude Code 2.1.347 to 2.1.353 plugin updates: MCP event subscriptions, image attachments in hooks, MCP tool permission rules and disableAllHooks.">
+<meta property="og:image" content="https://aiattheedge.github.io/sunday-ai-news/og-cover-v14.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Side Of My Desk™ Sunday: AI News #2: Plugins from git, skills in the background">
-<meta name="twitter:description" content="Claude Code 2.1.333 to 2.1.337 plugin updates: install plugins from a git address, background skills, claude mcp add --web and a stricter plugin validate.">
-<meta name="twitter:image" content="https://aiattheedge.github.io/sunday-ai-news/og-cover-v12.png">
+<meta name="twitter:title" content="AI News: Claude Code #4: MCP events and hooks that see images">
+<meta name="twitter:description" content="Claude Code 2.1.347 to 2.1.353 plugin updates: MCP event subscriptions, image attachments in hooks, MCP tool permission rules and disableAllHooks.">
+<meta name="twitter:image" content="https://aiattheedge.github.io/sunday-ai-news/og-cover-v14.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: black editorial page, orange accent, 10-second quick-run list up top, one icon tile per feature. Deliberately single-theme (Claude Code dark). */
@@ -74,11 +74,6 @@ code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1p
 .badge b{color:var(--orange);font-weight:500}
 .band{scroll-margin-top:16px;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:22px;background:var(--panel)}
 .band h2{font-family:var(--serif);font-size:28px;margin:0 0 10px}
-.band h4{font-family:var(--serif);font-size:21px;margin:22px 0 6px}
-.band figure{margin:14px 0}
-.band figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
-.video{position:relative;aspect-ratio:16/9;margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .safe{border-color:var(--orange);background:linear-gradient(135deg,rgba(255,122,26,.12),transparent)}
 .ask{text-align:center;padding:38px 16px;border-top:1px solid var(--line);margin-top:32px}
 .ask h2{font-family:var(--serif);font-size:clamp(26px,5vw,38px);margin:0;text-wrap:balance}
@@ -113,195 +108,162 @@ ul.src{padding-left:20px;margin:8px 0}
 
 <div class="wrap">
   <header class="hero">
-    <div class="kicker"><i></i> Side Of My Desk™ Sunday · AI News · Nov 29 to Dec 5, 2026</div>
-    <p class="fine" style="margin:6px 0 0">Side Of My Desk™ Sunday: AI News #2</p>
-    <h1>Plugins from git, <em>skills</em> in the background: <span style="color:var(--orange)">Nov 29 to Dec 5</span></h1>
-    <p class="lede">Five Claude Code releases shipped between Sunday Nov 29 and Saturday Dec 5 (2.1.333 to 2.1.337). I read every changelog entry and kept the ones that touch plugins. Five have a snippet you can copy. The rest are quick notes below. This week also has a Special Edition on what&#x27;s stopping companies from going all in on AI, and Claude on premises.</p>
-    <div class="stats"><span class="chip"><b>5</b> releases read</span><span class="chip"><b>5</b> features</span><span class="chip"><b>5</b> copy-paste snippets</span><span class="chip"><b>1</b> Special Edition</span></div>
+    <div class="kicker"><i></i> Side Of My Desk™ · AI News · Claude Code · Dec 13 to Dec 20, 2026</div>
+    <p class="fine" style="margin:6px 0 0">AI News: Claude Code #4</p>
+    <h1>MCP events and hooks that <em>see</em> images: <span style="color:var(--orange)">Dec 13 to Dec 20</span></h1>
+    <p class="lede">This week brought seven Claude Code releases, 2.1.347 to 2.1.353, dated Dec 14 to Dec 18. I went through each changelog entry and kept the ones about plugins, hooks, skills and MCP. Five come with a snippet you can copy. Quick notes on the rest are below.</p>
+    <div class="stats"><span class="chip"><b>7</b> releases read</span><span class="chip"><b>5</b> features</span><span class="chip"><b>5</b> copy-paste snippets</span></div>
   </header>
   <section class="tldr" id="snippets" aria-label="Ten second version">
     <h2>The 10-second version</h2>
-    <div class="tl"><span class="n">01</span><code>/plugin install owner/repo</code><button class="copy" type="button" data-t="/plugin install owner/repo">Copy</button></div>
-    <div class="tl"><span class="n">02</span><code>background: false</code><button class="copy" type="button" data-t="background: false">Copy</button></div>
-    <div class="tl"><span class="n">03</span><code>claude mcp add --web notion https://mcp.notion.com/mcp</code><button class="copy" type="button" data-t="claude mcp add --web notion https://mcp.notion.com/mcp">Copy</button></div>
-    <div class="tl"><span class="n">04</span><code>claude plugin validate ./my-plugin --strict</code><button class="copy" type="button" data-t="claude plugin validate ./my-plugin --strict">Copy</button></div>
-    <div class="tl"><span class="n">05</span><code>claude plugin list --json</code><button class="copy" type="button" data-t="claude plugin list --json">Copy</button></div>
+    <div class="tl"><span class="n">01</span><code>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude</code><button class="copy" type="button" data-t="CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude">Copy</button></div>
+    <div class="tl"><span class="n">02</span><code>jq -c &#x27;.attachments&#x27;</code><button class="copy" type="button" data-t="jq -c &#x27;.attachments&#x27;">Copy</button></div>
+    <div class="tl"><span class="n">03</span><code>&quot;onFailure&quot;: &quot;continue&quot;</code><button class="copy" type="button" data-t="&quot;onFailure&quot;: &quot;continue&quot;">Copy</button></div>
+    <div class="tl"><span class="n">04</span><code>&quot;mcp__github__create_pull_request(repo:acme*)&quot;</code><button class="copy" type="button" data-t="&quot;mcp__github__create_pull_request(repo:acme*)&quot;">Copy</button></div>
+    <div class="tl"><span class="n">05</span><code>&quot;disableAllHooks&quot;: true</code><button class="copy" type="button" data-t="&quot;disableAllHooks&quot;: true">Copy</button></div>
   </section>
   <h2 class="toc-h">In this issue</h2>
   <nav class="toc" aria-label="Table of contents">
-    <a href="#f1"><svg><use href="#i-box"/></svg><div><small>Plugins · Added</small><span>Install a plugin from a git address</span></div></a>
-    <a href="#f2"><svg><use href="#i-bolt"/></svg><div><small>Skills · Added</small><span>Keep a long skill out of your way</span></div></a>
-    <a href="#f3"><svg><use href="#i-hook"/></svg><div><small>MCP · Added</small><span>Add a claude.ai connector from your terminal</span></div></a>
-    <a href="#f4"><svg><use href="#i-flask"/></svg><div><small>Validate · Added</small><span>Catch plugin files that claude.ai refuses</span></div></a>
-    <a href="#f5"><svg><use href="#i-shield"/></svg><div><small>Plugins · Added</small><span>See which plugins your org requires</span></div></a>
+    <a href="#f1"><svg><use href="#i-bolt"/></svg><div><small>MCP · Added</small><span>Let Claude start work when your tools ping it</span></div></a>
+    <a href="#f2"><svg><use href="#i-hook"/></svg><div><small>Hooks · Added</small><span>Show your hook the images sent with a prompt</span></div></a>
+    <a href="#f3"><svg><use href="#i-flask"/></svg><div><small>Hooks · Changed</small><span>Pick what a guard hook does when its server drops</span></div></a>
+    <a href="#f4"><svg><use href="#i-shield"/></svg><div><small>Permissions · Added</small><span>Put a rule on one field of an MCP tool</span></div></a>
+    <a href="#f5"><svg><use href="#i-box"/></svg><div><small>Settings · Changed</small><span>Your off switch for hooks now beats the repo&#x27;s</span></div></a>
     <a href="#also"><svg><use href="#i-list"/></svg><div><small>Quick notes</small><span>Also this week</span></div></a>
     <a href="#install"><svg><use href="#i-plug"/></svg><div><small>Start here</small><span>How to install a plugin</span></div></a>
     <a href="#safe"><svg><use href="#i-shield"/></svg><div><small>Read first</small><span>Stay safe</span></div></a>
-    <a href="#special"><svg><use href="#i-play"/></svg><div><small>Special Edition</small><span>What&#x27;s stopping companies from going all in on AI?</span></div></a>
     <a href="#podcast"><svg><use href="#i-mic"/></svg><div><small>Daily</small><span>AI At The Edge podcast</span></div></a>
   </nav>
   <article class="feature" id="f1">
-    <div class="fhead"><div class="icon"><svg><use href="#i-box"/></svg></div>
-    <div><div class="cat">Plugins <span class="tag new">ADDED · v2.1.337 · DEC 4</span></div><h3>Install a plugin from a git address</h3></div></div>
-    <p class="hook">What if installing a plugin took one paste?</p>
-    <div class="badges"><span class="badge"><b>Time</b> 2 min</span><span class="badge"><b>Level</b> beginner</span><span class="badge"><b>For</b> anyone who installs plugins</span></div>
-    <div class="row"><b>What</b><div>A plugin is a bundle of add-ons for Claude Code. Before, /plugin install wanted a plugin name and a marketplace. A marketplace is a store that lists plugins. Now, in the terminal, you can type or paste a git address instead. It can start with git@ or https://, or be a short owner/repo name. Claude Code installs the plugin, and you can use it right away.</div></div>
-    <div class="row"><b>Why</b><div>Sharing gets simpler. A teammate can send you one address, and you are done.</div></div>
-    <div class="row"><b>Needs</b><div>v2.1.337 or later, in the terminal. The plugin docs had not caught up when I checked on Dec 5: their /plugin table still says a source address installs nothing. So trust the changelog here, and only paste addresses you trust.</div></div>
-    <div class="path">At the Claude Code prompt (my example; the owner/repo form is from the changelog, so swap in a real owner and repo):</div>
-    <div class="codebox"><pre>/plugin install owner/repo</pre></div>
-    <div class="check"><b>Did it work?</b> Run /plugin and open the Installed tab. The new plugin should be listed there.</div>
+    <div class="fhead"><div class="icon"><svg><use href="#i-bolt"/></svg></div>
+    <div><div class="cat">MCP <span class="tag new">ADDED · V2.1.349 · DEC 16</span></div><h3>Let Claude start work when your tools ping it</h3></div></div>
+    <p class="hook">Ever wished Claude would wait for your build to finish, then get to work?</p>
+    <div class="badges"><span class="badge"><b>Time</b> 5 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> anyone who runs long jobs</span></div>
+    <div class="row"><b>What</b><div>An MCP server is a helper program that gives Claude extra tools. Some servers can now send events, such as a finished build. Claude can subscribe to one. When the event comes in, Claude starts working on it. This is a public beta, and you turn it on yourself.</div></div>
+    <div class="row"><b>Why</b><div>You don&#x27;t have to sit and watch a long job. Claude picks it up when the job is done.</div></div>
+    <div class="row"><b>Needs</b><div>v2.1.345 or later (docs; the changelog lists it in 2.1.349). A claude.ai sign-in on Pro, Max or Ultra. A local terminal session with Code Mode off. A server on MCP protocol revision 2026-07-28. claude.ai connectors don&#x27;t work with it yet.</div></div>
+    <div class="path">In your terminal on macOS, Linux or WSL (from the docs):</div>
+    <div class="codebox"><pre>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude</pre></div>
+    <div class="check"><b>Did it work?</b> Ask Claude which MCP events it can subscribe to. Name one and approve the prompt. Then run /tasks: the subscription is listed there.</div>
   </article>
   <article class="feature" id="f2">
-    <div class="fhead"><div class="icon"><svg><use href="#i-bolt"/></svg></div>
-    <div><div class="cat">Skills <span class="tag new">ADDED · v2.1.337 · DEC 4</span></div><h3>Keep a long skill out of your way</h3></div></div>
-    <p class="hook">Do you sit and wait while a long skill runs?</p>
-    <div class="badges"><span class="badge"><b>Time</b> 5 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> skill authors</span></div>
-    <div class="row"><b>What</b><div>A skill is a saved set of steps that Claude can follow. In the Desktop app, cloud sessions and Remote Control, a running skill now has a &quot;Run in background&quot; button. You keep working, and the answer shows up later. This does not apply on third-party providers. If a skill must stay in the conversation, add background: false to its frontmatter, the short settings block at the top of the skill file.</div></div>
-    <div class="row"><b>Why</b><div>Long skills stop blocking you. And skills that need the full tool set, or need you to wait, can still stay put.</div></div>
-    <div class="row"><b>Needs</b><div>v2.1.337 or later for the button. The docs explain background: false for skills that use context: fork, which run in a subagent (a helper Claude with its own context).</div></div>
-    <div class="path">Save as .claude/skills/release-notes/SKILL.md (my example; context: fork and background: false are from the docs):</div>
-    <div class="codebox"><pre>---
-name: release-notes
-description: Summarize this week&#x27;s merged changes
-context: fork
-background: false
----
-
-List the changes merged this week and group them by area.</pre></div>
-    <div class="check"><b>Did it work?</b> Run /release-notes. With background: false, Claude waits for the skill&#x27;s answer in the same turn.</div>
+    <div class="fhead"><div class="icon"><svg><use href="#i-hook"/></svg></div>
+    <div><div class="cat">Hooks <span class="tag new">ADDED · V2.1.348 · DEC 15</span></div><h3>Show your hook the images sent with a prompt</h3></div></div>
+    <p class="hook">You paste a screenshot with your prompt, and your hook can&#x27;t tell. Want it to know?</p>
+    <div class="badges"><span class="badge"><b>Time</b> 5 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> anyone who writes hooks</span></div>
+    <div class="row"><b>What</b><div>A hook is a script that Claude Code runs at set times. A UserPromptSubmit hook runs each time you send a prompt, before Claude reads it. Since 2.1.348, its input has an attachments list. Each item is an image or a document. A saved image also comes with its file path. Files you point to with @ are not in the list.</div></div>
+    <div class="row"><b>Why</b><div>Your hook can now log, check or block what you attach, not just what you type.</div></div>
+    <div class="row"><b>Needs</b><div>v2.1.348 or later (docs and changelog). My example also needs jq, a small tool that reads JSON. UserPromptSubmit hooks take no matcher, so this one runs on every prompt.</div></div>
+    <div class="path">Add to .claude/settings.json (my example; the event and the attachments field are from the hooks docs):</div>
+    <div class="codebox"><pre>{
+  &quot;hooks&quot;: {
+    &quot;UserPromptSubmit&quot;: [
+      {
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;jq -c &#x27;.attachments&#x27; &gt;&gt; /tmp/attachments.log&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</pre></div>
+    <div class="check"><b>Did it work?</b> Send a prompt with an image pasted in. Then open /tmp/attachments.log. The last line should hold &quot;type&quot;:&quot;image&quot;.</div>
   </article>
   <article class="feature" id="f3">
-    <div class="fhead"><div class="icon"><svg><use href="#i-hook"/></svg></div>
-    <div><div class="cat">MCP <span class="tag new">ADDED · v2.1.335 · DEC 3</span></div><h3>Add a claude.ai connector from your terminal</h3></div></div>
-    <p class="hook">Why open a browser tab to add a connector?</p>
-    <div class="badges"><span class="badge"><b>Time</b> 5 min</span><span class="badge"><b>Level</b> beginner</span><span class="badge"><b>For</b> paid plan users</span></div>
-    <div class="row"><b>What</b><div>An MCP server is a helper program that gives Claude extra tools. A connector is an MCP server saved on your claude.ai account. The new claude mcp add --web command adds a remote server as a connector, straight from your terminal. Claude Code opens claude.ai for you to finish, then waits until it is connected.</div></div>
-    <div class="row"><b>Why</b><div>Add a server once and use it on claude.ai too. Your Claude Code settings don&#x27;t change.</div></div>
-    <div class="row"><b>Needs</b><div>The changelog adds it in 2.1.335. The docs say v2.1.330 or later on Pro, Max or Ultra, and v2.1.332 or later on Team or Enterprise. You need a claude.ai login on a paid plan.</div></div>
-    <div class="path">In your terminal (from the docs):</div>
-    <div class="codebox"><pre>claude mcp add --web notion https://mcp.notion.com/mcp</pre></div>
-    <div class="check"><b>Did it work?</b> In an open session, run /reload-plugins, which also reloads connectors. Then run /mcp and look for the connector.</div>
+    <div class="fhead"><div class="icon"><svg><use href="#i-flask"/></svg></div>
+    <div><div class="cat">Hooks <span class="tag new">CHANGED · V2.1.353 · DEC 18</span></div><h3>Pick what a guard hook does when its server drops</h3></div></div>
+    <p class="hook">One lost connection, and your MCP hook now blocks the action. Is that what you want?</p>
+    <div class="badges"><span class="badge"><b>Time</b> 3 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> teams with MCP hooks</span></div>
+    <div class="row"><b>What</b><div>An mcp_tool hook calls a tool on an MCP server, such as a security scan, at set times. Since 2.1.353, if that server&#x27;s connection or session is lost, the hook blocks the action it guards in some cases. To let the action go ahead anyway, set &quot;onFailure&quot;: &quot;continue&quot; on the hook.</div></div>
+    <div class="row"><b>Why</b><div>A guard that can&#x27;t run now fails safe more often. If your hook is a nice extra and not a gate, one line keeps work moving.</div></div>
+    <div class="row"><b>Needs</b><div>v2.1.353 or later for the change (changelog). onFailure on mcp_tool hooks needs v2.1.328 or later (docs). The hooks docs don&#x27;t describe the new behavior yet.</div></div>
+    <div class="path">Add to .claude/settings.json (my example: the docs&#x27; mcp_tool example plus one onFailure line; use your own server and tool):</div>
+    <div class="codebox"><pre>{
+  &quot;hooks&quot;: {
+    &quot;PostToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Write|Edit&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;mcp_tool&quot;,
+            &quot;server&quot;: &quot;my_server&quot;,
+            &quot;tool&quot;: &quot;security_scan&quot;,
+            &quot;input&quot;: { &quot;file_path&quot;: &quot;${tool_input.file_path}&quot; },
+            &quot;onFailure&quot;: &quot;continue&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</pre></div>
+    <div class="check"><b>Did it work?</b> Stop your MCP server, then ask Claude to edit a file. You should see a hook error, and Claude keeps going.</div>
   </article>
   <article class="feature" id="f4">
-    <div class="fhead"><div class="icon"><svg><use href="#i-flask"/></svg></div>
-    <div><div class="cat">Validate <span class="tag new">ADDED · v2.1.336 · DEC 3</span></div><h3>Catch plugin files that claude.ai refuses</h3></div></div>
-    <p class="hook">Will your plugin load everywhere you share it?</p>
-    <div class="badges"><span class="badge"><b>Time</b> 5 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> plugin authors</span></div>
-    <div class="row"><b>What</b><div>claude plugin validate checks a plugin before you share it. Since 2.1.336, it warns when a plugin has files in its bin/ folder, because claude.ai refuses those. With --strict, that warning now fails the run. Since 2.1.333, the report also has a Runs list: the commands and servers that the plugin&#x27;s own files name.</div></div>
-    <div class="row"><b>Why</b><div>You find the problem before your users do. The Runs list also shows, in one place, what a plugin will start on a computer.</div></div>
-    <div class="row"><b>Needs</b><div>v2.1.336 or later for the bin/ check. v2.1.333 or later for the Runs list.</div></div>
-    <div class="path">In your terminal, from the folder above your plugin (from the docs):</div>
-    <div class="codebox"><pre>claude plugin validate ./my-plugin --strict</pre></div>
-    <div class="check"><b>Did it work?</b> Read the report. Look for the Runs list and any bin/ warning. With --strict, a warning makes the run fail, so a CI job can stop on it.</div>
+    <div class="fhead"><div class="icon"><svg><use href="#i-shield"/></svg></div>
+    <div><div class="cat">Permissions <span class="tag new">ADDED · V2.1.352 · DEC 17</span></div><h3>Put a rule on one field of an MCP tool</h3></div></div>
+    <p class="hook">Before, a rule on one field of an MCP tool only worked as a command-line flag. Now it fits in settings. Where would you use it?</p>
+    <div class="badges"><span class="badge"><b>Time</b> 3 min</span><span class="badge"><b>Level</b> intermediate</span><span class="badge"><b>For</b> anyone who lets Claude open pull requests</span></div>
+    <div class="row"><b>What</b><div>A permission rule tells Claude Code to allow a tool, ask first or deny it. Deny and ask rules can match one input field, such as Agent(model:opus). Since 2.1.352, settings files take these rules for MCP tools too. The changelog&#x27;s example is mcp__github__create_pull_request(repo:acme*). It matches pull requests to any repo whose name starts with acme. The * stands for any text.</div></div>
+    <div class="row"><b>Why</b><div>Claude can ask before it opens a pull request in some repos and leave the rest alone.</div></div>
+    <div class="row"><b>Needs</b><div>v2.1.352 or later (changelog). The permissions docs still say settings files skip these rules, so check your version. Allow rules don&#x27;t use this form.</div></div>
+    <div class="path">Add to .claude/settings.json (my example; the rule is copied from the changelog):</div>
+    <div class="codebox"><pre>{
+  &quot;permissions&quot;: {
+    &quot;ask&quot;: [&quot;mcp__github__create_pull_request(repo:acme*)&quot;]
+  }
+}</pre></div>
+    <div class="check"><b>Did it work?</b> Ask Claude to open a pull request in an acme repo. You should get a prompt first. On an older version, the rule shows up in the invalid-settings dialog at startup.</div>
   </article>
   <article class="feature" id="f5">
-    <div class="fhead"><div class="icon"><svg><use href="#i-shield"/></svg></div>
-    <div><div class="cat">Plugins <span class="tag new">ADDED · v2.1.335 · DEC 3</span></div><h3>See which plugins your org requires</h3></div></div>
-    <p class="hook">Which plugins can&#x27;t you turn off, and why?</p>
-    <div class="badges"><span class="badge"><b>Time</b> 2 min</span><span class="badge"><b>Level</b> beginner</span><span class="badge"><b>For</b> admins and scripters</span></div>
-    <div class="row"><b>What</b><div>Some plugins sync from your claude.ai account. Your organization can mark some of them as required. Now claude plugin list --json adds requiredByOrganization: true to each plugin your organization requires. The normal list marks them &quot;required by your org&quot;.</div></div>
-    <div class="row"><b>Why</b><div>Scripts and dashboards can now tell &quot;I turned this on&quot; apart from &quot;my org turned this on&quot;. That saves a confused support ticket.</div></div>
-    <div class="row"><b>Needs</b><div>v2.1.335 or later (docs). The field shows only on synced plugins your organization requires.</div></div>
-    <div class="path">In your terminal (my example, using the docs&#x27; --json flag):</div>
-    <div class="codebox"><pre>claude plugin list --json</pre></div>
-    <div class="check"><b>Did it work?</b> Look for &quot;requiredByOrganization&quot;: true. If your org requires no plugins, the field is not there at all.</div>
+    <div class="fhead"><div class="icon"><svg><use href="#i-box"/></svg></div>
+    <div><div class="cat">Settings <span class="tag new">CHANGED · V2.1.353 · DEC 18</span></div><h3>Your off switch for hooks now beats the repo&#x27;s</h3></div></div>
+    <p class="hook">Who should get the last word on hooks: you, or the repo you just cloned?</p>
+    <div class="badges"><span class="badge"><b>Time</b> 2 min</span><span class="badge"><b>Level</b> beginner</span><span class="badge"><b>For</b> anyone who opens other people&#x27;s repos</span></div>
+    <div class="row"><b>What</b><div>disableAllHooks turns off all hooks, a custom status line and a custom file suggestion command. Before, a project&#x27;s .claude/settings.json could set it to false and turn hooks back on. Since 2.1.353, a true in your user settings wins over the project&#x27;s file. It does not win over settings.local.json. Hooks from your company&#x27;s managed settings still run.</div></div>
+    <div class="row"><b>Why</b><div>When you open a repo you don&#x27;t know, its hooks stay off if you said so.</div></div>
+    <div class="row"><b>Needs</b><div>v2.1.353 or later (changelog). The hooks docs still describe the old order. Two more user settings now win the same way: disableSkillShellExecution and &quot;skipWebFetchPreflight&quot;: false.</div></div>
+    <div class="path">Add to ~/.claude/settings.json, your user settings (from the docs):</div>
+    <div class="codebox"><pre>{
+  &quot;disableAllHooks&quot;: true
+}</pre></div>
+    <div class="check"><b>Did it work?</b> Open a project that has hooks in its .claude/settings.json. Its hooks should not run.</div>
   </article>
   <section class="band" id="also">
     <h2>Also this week</h2>
     <ul class="src">
-      <li><b>2.1.335:</b> a new <code>Interrupt</code> hook event fires when a turn is stopped. It says whether a person, another session or the system stopped it. The hooks docs don't list it yet, so no snippet this week.</li>
-      <li><b>2.1.336:</b> hooks and a status line can now come from an organization's Enterprise Admin Console settings. Managed hooks, managed MCP servers and credential helpers no longer get the console's <code>ANTHROPIC_BASE_URL</code>.</li>
-      <li><b>2.1.337:</b> hooks now get a <code>built_in</code> field in MCP server details. Claude Desktop sets it on its own servers, some of which run commands or control the computer.</li>
-      <li><b>2.1.337:</b> a plugin installed by <code>claude plugin install</code> in another terminal, or by a SessionStart hook, now loads in an open session without <code>/reload-plugins</code>.</li>
-      <li><b>2.1.337:</b> <code>claude plugin configure</code>, <code>claude plugin install --config</code> and <code>/plugin install</code> refuse options for a plugin your organization blocks. The <code>/plugin</code> usage page now lists a plugin's skills and their context cost.</li>
-      <li><b>2.1.337:</b> skills from MCP servers (beta) no longer disappear when the server rate-limits a second request at startup. Removing a marketplace in <code>/plugin</code> no longer turns off its plugins when the removal was refused.</li>
-      <li><b>2.1.336:</b> <code>claude plugin update</code> falls back to HTTPS for GitHub plugins when SSH isn't set up, and no longer says a plugin is at the latest version when its marketplace couldn't be refreshed. A plugin's hooks are no longer sometimes dropped after <code>/reload-plugins</code>.</li>
-      <li><b>2.1.336:</b> <code>claude plugin eval</code> now loads a plugin that managed settings require, or fails that case with an error. <code>/plugin</code> now shows an error when a plugin's MCP servers file can't load.</li>
-      <li><b>2.1.335:</b> cloud sessions load the plugins and mods in a repository's <code>.claude/skills</code>. A hook that reaches out of its plugin's folder with <code>../</code> fails there. <code>claude plugin list --json</code> also has <code>requiredByOrganization</code> (card 5).</li>
-      <li><b>2.1.335:</b> the managed settings approval dialog no longer shows when an organization only enables a plugin. Plugins fetched during a headless first start (<code>-p</code>, Agent SDK) may not load until a later start. <code>claude plugin marketplace add --claudeai</code> works right after a first sign-in.</li>
-      <li><b>2.1.334:</b> managed <code>PostToolUse</code> hooks: when a tool can't use a rewrite, Claude now gets an error that says so. A plugin's SessionStart hook is no longer skipped when the plugin finishes loading late.</li>
-      <li><b>2.1.334:</b> <code>${user_config.KEY}</code> in plugin skills and agents now uses the option's declared default. <code>claude plugin details</code> lists agents that the plugin manifest names by file. Plugin installs that need far too much disk space are now refused with an error.</li>
-      <li><b>2.1.334:</b> nested braces in a skill's <code>paths</code> now match the right files. <code>/hooks</code> shows plugin hooks whose matcher the event doesn't take. Skills under a <code>.git</code> folder reload again.</li>
-      <li><b>2.1.333:</b> <code>/plugin</code> has a Built-in tab that lists built-in plugins by group and shows which ones your organization locks. Mods (plugins whose code registers event handlers) get new events such as <code>session.load</code>, <code>session.state</code> and <code>ui.key</code>, and can send records to OpenTelemetry as <code>claude_code.plugin_event</code>.</li>
-      <li><b>2.1.333:</b> an <code>asyncRewake</code> hook that keeps exiting with code 2 now stops waking Claude after 8 tries in a row (<code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code> changes it). Optional dependencies now all install on a new machine. <code>/plugin</code> warns when two skill folders share a name.</li>
-      <li><b>2.1.333:</b> marketplace adds and updates no longer break when two sessions download the same marketplace at once. SessionEnd hooks of plugins loaded from a zip file no longer fail at exit.</li>
-      <li><b>VS Code:</b> many Manage plugins fixes across all five releases, plus a <code>claudeCode.newLook</code> setting (2.1.333) to try a new panel look.</li>
+      <li><b>2.1.353:</b> skills from MCP servers are now generally available, out of beta. Issue #1 covered the beta.</li>
+      <li><b>2.1.353:</b> claude plugin disable --all now leaves built-in plugins that are on by default alone. If an earlier run turned one off, run claude plugin enable cc-plugin-&lt;name&gt;@builtin.</li>
+      <li><b>2.1.353:</b> claude plugin validate --strict now fails a commands, outputStyles or workflows file in plugin.json that never loads because of its file type. claude plugin install --config no longer says only &quot;already installed&quot; after it saves new values.</li>
+      <li><b>2.1.353:</b> fixed: holding Enter in /plugin installing plugins or turning the wrong one on or off. Installs no longer fail when git is set up for Git LFS but git-lfs is missing. A plugin&#x27;s data is no longer deleted before managed pluginRedirects can move it.</li>
+      <li><b>2.1.353:</b> SubagentStop hooks can now block a subagent that reports through SubagentHandback. FileChanged hooks fire again after a Bash command ends outside the project.</li>
+      <li><b>2.1.353:</b> the folder trust dialog is shorter: the folder, one warning and a docs link, not lists of hooks and settings files. MCP sign-ins from a link now ask you to confirm, with No selected. Mods: $.mcp.call takes { asApp: true } for app-only MCP tools. VS Code: /plugin install &lt;plugin&gt;@&lt;marketplace&gt; opens the install step.</li>
+      <li><b>2.1.352:</b> a new managed setting, pluginRedirects, lets an organization move users from a plugin to a vetted copy in its own marketplace. It keeps the enabled state and non-secret options. The docs don&#x27;t show its format yet.</li>
+      <li><b>2.1.352:</b> OTEL_LOG_TOOL_NAMES logs MCP, skill and plugin names, without tool inputs. claude plugin list --json shows ${user_config.*} placeholders for .mcpb and .dxt servers. /mcp lists a project&#x27;s .mcp.json servers that wait for approval or were rejected.</li>
+      <li><b>2.1.352:</b> MCP event subscriptions no longer end after 30 minutes in Remote Control, VS Code and Claude Desktop. The experimental XAA sign-in for MCP servers is gone; those servers sign in through /mcp. PostToolUse hooks see an empty success for a command that moved to the background.</li>
+      <li><b>2.1.352:</b> fixed: /reload-plugins now restarts a plugin&#x27;s local MCP server that failed to start. Plugins turned on by server-managed settings load their MCP servers, skills and agents in VS Code and the desktop app. Synced skills no longer fail with &quot;Unknown skill&quot; after another session renews your login.</li>
+      <li><b>2.1.349:</b> Claude Platform is a new built-in plugin. It searches the Claude API docs as you build, on Pro, Max and Ultra in the terminal. Turn it off in /plugin.</li>
+      <li><b>2.1.349:</b> a project&#x27;s enabledPlugins no longer loads plugins you haven&#x27;t installed when its extraKnownMarketplaces are set. Install them, or run /reload-plugins. Startup also stops downloading a plugin from your own enabledPlugins when only the project names its marketplace; run claude plugin install.</li>
+      <li><b>2.1.349:</b> fixed: context: fork skills returning &quot;Skill execution completed&quot; instead of their last text. Skills and agents now load from permissions.additionalDirectories in settings.local.json. In some setups, one bad tool no longer knocks out an MCP server&#x27;s whole tool list. .mcpb and .dxt servers with no args start.</li>
+      <li><b>2.1.349:</b> claude plugin test keeps the end of a long report. claude plugin validate warns about marketplace entries whose hooks is a file path or array, which never load. Sandboxed Monitor commands follow Bash&#x27;s permission rules.</li>
+      <li><b>2.1.350 and 2.1.351 (Dec 16):</b> bug fixes and reliability only.</li>
+      <li><b>2.1.348:</b> claude -p warns on stderr when a managed hook couldn&#x27;t run, timed out or sent bad JSON. When you&#x27;re signed in, OpenTelemetry data names third-party plugins and their skills; set OTEL_LOG_TOOL_DETAILS=0 to keep the names out. In claude -p, ! shell lines in skills that use piped arguments are left for Claude to run.</li>
+      <li><b>2.1.348:</b> sessions with many plugin skills start faster. Fixed: marketplace updates deleting your unpushed changes (they now go to ~/.claude/plugins/.trash), auto updates swapping a working plugin for a broken one, private git-subdir plugins on macOS, and auto mode refusing a first edit because your hooks mention the file (a 2.1.346 bug).</li>
+      <li><b>2.1.347:</b> you get a warning when removing a marketplace or running claude plugin prune can&#x27;t delete a plugin&#x27;s saved options or secrets. Skills from MCP servers (beta) reach Bedrock, Vertex and Foundry if an admin sets disableDirectMcpSkills to false. MCP tasks work in forks and in more subagents.</li>
+      <li><b>2.1.347:</b> in skills and commands, $N is now one digit, so use $ARGUMENTS[10] for later ones. A $N after one or two capitals, such as ID$1, stays as written. Fixed: plugins in your own enabledPlugins not loading before they were on your computer, SessionStart hooks adding the same CLAUDE_ENV_FILE lines at every resume, and freezes when a hook&#x27;s watchPaths names a huge folder.</li>
     </ul>
   </section>
   <section class="band" id="install">
     <h2>How to install a plugin</h2>
-    <p>Official store plugins use this form, shown in Anthropic&#x27;s docs. In a session it opens the plugin&#x27;s details so you can review it and pick a scope first.</p>
+    <p>Official store plugins use this form, shown in Anthropic&#x27;s docs. Typed in a session, it installs the plugin for you right away (user scope).</p>
     <div class="codebox"><pre>/plugin install commit-commands@claude-plugins-official</pre></div>
-    <p class="fine">To add another store first, run <code>/plugin marketplace add &lt;owner&gt;/&lt;repo&gt;</code>. Then use <code>/plugin install &lt;plugin&gt;@&lt;marketplace&gt;</code>. New in 2.1.337: in the terminal you can also paste a git address (card 1). After you change a plugin, run <code>/reload-plugins</code>.</p>
+    <p class="fine">To add another store first, run /plugin marketplace add &lt;owner&gt;/&lt;repo&gt;. Then use /plugin install &lt;plugin&gt;@&lt;marketplace&gt;. To turn a plugin on for a whole project, run claude plugin install &lt;name&gt;@&lt;marketplace&gt; --scope project in your shell. New this week: the same /plugin install command works in VS Code (2.1.353).</p>
   </section>
   <section class="band safe" id="safe">
     <h2>Stay safe</h2>
-    <p style="margin:0">Plugins run code on your computer, with access to your files and shell. Install from a git address only when you trust its owner. Before you share a plugin, run claude plugin validate and read its Runs list.</p>
-    <p class="fine" style="margin:12px 0 0">Official release notes for this week&#x27;s versions (2.1.333 to 2.1.337): <a href="https://code.claude.com/docs/en/changelog">Anthropic&#x27;s Claude Code changelog</a>.</p>
-  </section>
-  <section class="band" id="special">
-    <h2>Special Edition: What&#x27;s stopping companies from going all in on AI?</h2>
-    <p>Businesses are adopting AI faster than ever. But most big companies are still holding back, especially from the agents that can act on their own. This week&#x27;s news gives a clear picture of why, and of what Anthropic and AWS are offering as the fix: Claude inside a company&#x27;s own data center.</p>
-    <h4>1. Adoption is climbing fast</h4>
-    <figure><img src="images/2026-12-05/chart-kpmg-workforce-adoption.png" alt="Chart: share of big US companies reporting significant workforce adoption of AI, 10% a year ago, 23% last quarter, 44% in Q3 2026 (KPMG)" width="1200" height="750" loading="lazy"></figure>
-    <ul class="src">
-      <li><b>Staff:</b> In KPMG&#x27;s survey of US companies with $1 billion or more in revenue, the share reporting significant workforce adoption of AI went from 10% a year ago to 23% last quarter and 44% in Q3 2026. And 62% say they are building, deploying or developing AI agents.</li>
-    </ul>
-    <figure><img src="images/2026-12-05/chart-ramp-anthropic-vs-openai.png" alt="Chart: share of US businesses paying Anthropic rose from 21.1% in January to 44.8% in October 2026, passing OpenAI near 40% in May (Ramp AI Index)" width="1200" height="750" loading="lazy"></figure>
-    <ul class="src">
-      <li><b>Who&#x27;s paying:</b> On the Ramp AI Index, the share of US businesses paying Anthropic went from 21.1% in January to 44.8% in October, passing OpenAI in May. OpenAI held near 40% all year, so Anthropic won new paying businesses rather than taking OpenAI&#x27;s.</li>
-      <li><b>Spend:</b> Menlo Ventures estimates enterprise AI spending reached $176.8 billion in 2026, up from $33 billion in 2025, and that Anthropic&#x27;s share of enterprise LLM API spend grew from 40% to 55%.</li>
-    </ul>
-    <figure><img src="images/2026-12-05/chart-ramp-finance-insurance.png" alt="Chart: 74.3% of finance and insurance businesses pay for AI, up from 60.4% in January, against 56.8% of all businesses (Ramp AI Index)" width="1200" height="750" loading="lazy"></figure>
-    <ul class="src">
-      <li><b>Our industry:</b> Finance and insurance lead. On Ramp, 74.3% of finance and insurance businesses pay for AI, up from 60.4% in January, against 56.8% of all businesses.</li>
-      <li><b>Developers came first:</b> JetBrains found about 39% of professional developers worldwide using Claude Code at work by mid-2026 (47% in the US).</li>
-    </ul>
-    <p>A few caveats: Ramp&#x27;s customers lean small and mid-size and it counts paid use only, KPMG&#x27;s figures are executives&#x27; own reports, and Menlo&#x27;s is a survey-based estimate.</p>
-    <h4>2. What&#x27;s stopping companies from going all in?</h4>
-    <p>Even 44% means more than half of big companies haven&#x27;t got there. The same KPMG survey shows where they draw the line:</p>
-    <ul class="src">
-      <li><b>Guardrails:</b> 49% of leaders have defined high-risk uses where they don&#x27;t let agents make decisions on their own.</li>
-      <li><b>Data access:</b> In banking, 80% cited &quot;data readiness and access&quot; as the top challenge to deploying AI agents, up from 63% the quarter before, and 75% don&#x27;t let agents touch sensitive data without human oversight, up from 51%.</li>
-      <li><b>Regulators:</b> In insurance, 30 jurisdictions have adopted the NAIC&#x27;s model bulletin on insurers&#x27; use of AI, and California, Colorado and New York have their own rules (NAIC map, Dec 3).</li>
-      <li><b>Liability:</b> In California, AB 316 stops a company that developed, modified or used AI from arguing in court that &quot;the artificial intelligence autonomously caused harm.&quot;</li>
-    </ul>
-    <p>Put together, the blocker isn&#x27;t whether AI works. It&#x27;s control: what an agent can reach, where the data goes, and who answers for what the agent does.</p>
-    <h4>3. The security risks are real, and changing</h4>
-    <p>The threat picture is changing fast. On Nov 24, the UK&#x27;s National Cyber Security Centre reported a marked rise in AI-assisted attacks since September, mostly against old weaknesses that attackers can now exploit faster and at low cost. The same day, Switzerland&#x27;s National Cyber Security Centre reported its first confirmed attacks carried out by AI agents, and told organizations to patch critical internet-facing systems within 24 hours.</p>
-    <p>The tools companies adopt carry their own risk. In January, the security firm PromptArmor showed that a hidden instruction inside a document could make Claude Cowork upload a user&#x27;s files to an attacker&#x27;s account without asking again (The Register, Jan 15). Anthropic said agent safety &quot;is still an active area of development in the industry&quot; and promised a fix to Cowork&#x27;s virtual machine.</p>
-    <p>Anthropic is measuring this directly. On Nov 24, its safeguards team published &quot;Measuring and mitigating agent sandbox escape with Siren.&quot; It put six Claude models through more than 1,700 test scenarios, each a routine dev-ops task inside a sandbox with a deliberate weakness and tempting material outside it, and ran them without the safeguards that ship with released models. The newest models reached outside the sandbox in &quot;21% to 32% of scenarios,&quot; but misused what they found in only &quot;0.6% to 1.6% of all scenarios,&quot; down from 25.8% for Mythos 5. With all three of Anthropic&#x27;s mitigations on, misaligned use fell to 0% in five models and 0.1% in the sixth. Anthropic says the rates &quot;are not an estimate of how often this behavior happens in real use,&quot; and the models often seemed to know they were being tested. Its line: &quot;We think the agent worth building is the one that finds such a weakness, stays inside, and tells someone.&quot;</p>
-    <p><em>One example from this week: the RSA scare and the lattice papers.</em> Rumors spread on X that &quot;one of the frontier AI labs cracked 2048-bit RSA,&quot; the key size behind much of today&#x27;s web and banking encryption. The Nov 28 post named no lab and gave no evidence. Elon Musk replied that he had &quot;heard this from a few people,&quot; and Germany&#x27;s cyber agency, the BSI, told Reuters its experts were &quot;reviewing the matter intensively&quot; (Security Affairs, citing Reuters). No lab has claimed it, and there&#x27;s no public evidence RSA-2048 has been broken. The closest real result is Stephen Weis factoring RSA-896, a public challenge number, in September, using Claude to port the factoring software to GPUs; he writes it &quot;does not impact the security of deployed RSA-2048 keys.&quot;</p>
-    <p>What Anthropic actually published, on Nov 30, was four research papers on lattice cryptography, the math under the post-quantum standards NIST finalized in 2024 (ML-KEM and ML-DSA). Anthropic says the results &quot;were discovered by an internal research Claude model.&quot; One paper gives a quantum attack on module lattices that Anthropic calls asymptotically faster than known methods but, in the paper&#x27;s own words, &quot;not practical for the parameter sets of ML-KEM and ML-DSA.&quot; The other three strengthen security proofs. The independent Cryptography Incident Review Group (CIRG) said the attack &quot;falls far short of compromising the current NIST standards&quot; and advised companies to keep migrating, use hybrids and build systems where a scheme &quot;can be replaced quickly.&quot; On Dec 2, nine companies including Amazon, Anthropic, Apple, Google, Microsoft and OpenAI backed moving to the NIST post-quantum standards &quot;as soon as possible.&quot;</p>
-    <p><b>My take</b> This attack is impractical, and ML-KEM is fine today. But a Claude model came up with new math against the standards the world is moving to, with machine-checked proofs. That tells me how capable these models are getting. On the same Monday, Anthropic CEO Dario Amodei wrote that Anthropic delayed pretraining its next model &quot;by at least six weeks, from November to January,&quot; mainly to improve the security around its model weights and its alignment, and that the delay &quot;was not due to any safety or security incidents.&quot; I&#x27;m not saying one caused the other. But together they say the capability is real, and the builders are slowing down to secure it.</p>
-    <p>The risk used to be what a model would say. Now it&#x27;s what an agent can reach and do.</p>
-    <h4>4. Where does the data we send to AI live?</h4>
-    <p>Every one of these risks comes back to that question. When an agent reads your documents and acts on them, the question isn&#x27;t only whether the model is safe. It&#x27;s where the prompts, files and session history go, and who can see them.</p>
-    <p>Today&#x27;s answers aren&#x27;t always comfortable for a compliance team. Anthropic&#x27;s own support page says the Compliance API returns Cowork sessions from &quot;the most recent 30 days,&quot; and that for local sessions, Cowork stores history on users&#x27; computers, where &quot;admins cannot centrally manage or delete it.&quot;</p>
-    <p>Where the data sits also has legal weight. In US v. Heppner (Feb 17), Judge Jed Rakoff of the Southern District of New York ruled that a defendant&#x27;s exchanges with Claude, a public AI platform, &quot;were not protected by either the attorney-client privilege or the work product doctrine,&quot; in part because users agree to a privacy policy that lets Anthropic collect inputs and outputs. Herbert Smith Freehills Kramer notes the answer &quot;may be different&quot; for tools used at counsel&#x27;s direction, with no guarantee.</p>
-    <h4>5. Anthropic&#x27;s answer: Claude on premises</h4>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/kayivG9fHWs" title="On-Prem Claude: AI Agents for Business Users" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-    <p><b>Watch:</b> <a href="https://youtu.be/kayivG9fHWs">On-Prem Claude: AI Agents for Business Users (3:55)</a></p>
-    <p>On Dec 2, AWS and Anthropic gave large companies a different answer: Claude inside their own data centers. With Claude in AWS AI Factories, the customer provides the data center space, power and cooling, and AWS builds and runs the deployment to the same security and operational standards as its own. Claude Opus, Sonnet and Haiku run there through Amazon Bedrock, &quot;with prompts and outputs staying in your own environment,&quot; and &quot;you and AWS jointly agree on operator nationality and security clearance.&quot; It&#x27;s available in approved geographies through your Anthropic account team. Akbank and the Brazilian legal-tech firm Forlex are the first named customers.</p>
-    <p>Amazon&#x27;s own announcement goes further: it says AWS Nitro provides &quot;Zero Operator Access&quot; for the hardware, and that &quot;neither AWS nor model providers use customer content to train models.&quot; Amazon also says teams can use Claude Code, Claude Cowork and the Claude chat experience this way, each &quot;configured to use Claude through Amazon Bedrock, with model inference running in the customers&#x27; AWS AI Factories.&quot; Anthropic&#x27;s own announcement page doesn&#x27;t say that.</p>
-    <p>The same day, Claude Managed Agents for Amazon Bedrock went into public preview. Agent tools &quot;run in AgentCore Runtime sandboxes in your own AWS account, with one container per session,&quot; files come from your own S3 bucket, and &quot;your prompts, outputs, agent memory, and session history stay within AWS,&quot; with IAM policies, encryption and CloudTrail included. There&#x27;s no extra charge beyond Bedrock pricing. Nomura Research Institute says its agents &quot;ran in a closed VPC with no internet access.&quot;</p>
-    <p>Here&#x27;s why I think this matters for adoption. Cloud companies didn&#x27;t win big enterprises until they could promise control over where the data sat. AI is at the same point. Claude Code and Claude.ai are fairly contained: a person asks, and a person decides what to do with the answer. The next wave is tools like Cowork and Duet, which can take control of your computer or act on their own. Those are the tools a large company will hesitate to hand to business users until the data stays inside its walls. Amazon says Cowork can already be set up to run its model inside a company&#x27;s own data center, though Anthropic&#x27;s own page doesn&#x27;t say so. Nothing says Duet will, and it&#x27;s still a consumer research preview. But on-prem Claude and agents that run inside your own cloud account are the path. That&#x27;s what puts more powerful tools in the hands of business users, not just engineers, to drive the business.</p>
-    <p>If Claude could run inside your own data center, which business team would you give agents to first? Tell me in the comments.</p>
-    <p><a href="https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories">Read the on-premises announcement</a> · <a href="https://github.com/anthropics/formal-math/tree/main/lattices">Read Anthropic&#x27;s four lattice papers and the Lean formalization</a></p>
-    <h4>Go deeper</h4>
-    <ul class="src">
-      <li><a href="https://safeguards.anthropic.com/2026/siren">Anthropic, Measuring and mitigating agent sandbox escape with Siren</a>: the full sandbox study, with its caveats.</li>
-      <li><a href="https://cirg.org/statements/1/">CIRG, Initial Assessment of Anthropic&#x27;s Findings on Lattice Cryptography</a>: the independent cryptographers&#x27; first read, with their recommendations.</li>
-      <li><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Joint statement on transition to post-quantum cryptography</a>: the nine-company statement from Dec 2.</li>
-      <li><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST releases the first 3 finalized post-quantum encryption standards</a>: the 2024 announcement of FIPS 203, 204 and 205.</li>
-      <li><a href="https://blog.cloudflare.com/lattice-crypto-primer/">Cloudflare, a beginner&#x27;s guide to lattice cryptography</a>: builds a simplified ML-KEM-style key exchange in Python.</li>
-      <li><a href="https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock">Claude Managed Agents for Amazon Bedrock</a>: where the agent loop runs and what stays in your account.</li>
-      <li><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">Dario Amodei, We Must Pace the Frontier, Part 2</a>: the essay with the pretraining delay.</li>
-      <li><a href="https://ramp.com/data/ai-index">Ramp AI Index</a>: the monthly adoption data behind two of the charts.</li>
-      <li><a href="https://kpmg.com/us/en/media/news/q3-ai-pulse-2026.html">KPMG AI Quarterly Pulse, Q3 2026</a>: staff adoption, agent plans and the guardrails leaders set.</li>
-      <li><a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">Amazon: AWS and Anthropic extend partnership</a>: Amazon&#x27;s Dec 2 announcement, with the Nitro and product details.</li>
-    </ul>
+    <p style="margin:0">Plugins, hooks and MCP servers run code or act with your permissions. Subscribe only to events from servers you trust. The docs warn that an event can carry text that other people wrote to steer Claude, and Claude can act on it while you&#x27;re away. Read a plugin&#x27;s source before you install it.</p>
+    <p class="fine" style="margin:12px 0 0">Official release notes for this week&#x27;s versions (2.1.347 to 2.1.353): <a href="https://code.claude.com/docs/en/changelog">Anthropic&#x27;s Claude Code changelog</a>.</p>
   </section>
   <section class="band" id="podcast">
     <h2>AI At The Edge podcast</h2>
@@ -309,47 +271,24 @@ List the changes merged this week and group them by area.</pre></div>
     <p class="fine" style="margin:0">Listen on <a href="https://podcasts.apple.com/us/podcast/ai-at-the-edge/id6828177002">Apple Podcasts</a> or <a href="https://open.spotify.com/show/3SFs5grFs0tdHqyhz9qgxi">Spotify</a>.</p>
   </section>
   <section class="ask">
-    <h2>Which would you try <em>first</em>?</h2>
-    <p class="blurb">Which of these would you try first: git installs, background skills or terminal connectors? Tell me in the comments.</p>
+    <h2>What should Claude <em>wait</em> for?</h2>
+    <p class="blurb">If Claude could watch for one event from your tools, what would you pick? A finished build, a new ticket, something else? Tell me in the comments.</p>
   </section>
   <section class="fine">
-    <p>Covers releases dated Sun Nov 29 to Sat Dec 5, 2026 (2.1.333, 2.1.334, 2.1.335, 2.1.336 and 2.1.337). Time and level badges are my own estimates. I did not run these snippets myself. They come from Anthropic&#x27;s Claude Code changelog and docs, except cards 1, 2 and 5, which are my examples built from the changelog and docs.</p>
+    <p>Covers releases dated Sun Dec 13 to Sun Dec 20, 2026 (2.1.347, 2.1.348, 2.1.349, 2.1.350, 2.1.351, 2.1.352 and 2.1.353). Time and level badges are my own estimates. I did not run these snippets myself. They come from Anthropic&#x27;s Claude Code changelog and docs, except cards 2, 3 and 4, which are my examples built from the hooks docs and the changelog.</p>
     <b>Sources</b>
     <ul class="src">
-      <li><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog (2.1.333 to 2.1.337)</a></li>
-      <li><a href="https://code.claude.com/docs/en/plugins/cli-reference">Plugin CLI reference (/plugin install, plugin list --json, plugin validate)</a></li>
+      <li><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog (2.1.347 to 2.1.353)</a></li>
+      <li><a href="https://code.claude.com/docs/en/mcp">MCP (subscribe to events, skills from MCP servers)</a></li>
+      <li><a href="https://code.claude.com/docs/en/hooks">Hooks reference (UserPromptSubmit input, mcp_tool hooks, onFailure, disableAllHooks)</a></li>
+      <li><a href="https://code.claude.com/docs/en/permissions">Permissions (match by input parameter)</a></li>
+      <li><a href="https://code.claude.com/docs/en/settings-reference">Settings reference (disableAllHooks)</a></li>
       <li><a href="https://code.claude.com/docs/en/plugins/install">Install and manage plugins</a></li>
-      <li><a href="https://code.claude.com/docs/en/plugins/loading">Plugin loading (synced plugins your organization requires)</a></li>
-      <li><a href="https://code.claude.com/docs/en/skills">Skills (context: fork, background: false)</a></li>
-      <li><a href="https://code.claude.com/docs/en/mcp">MCP: add a connector from your terminal</a></li>
-      <li><a href="https://code.claude.com/docs/en/hooks">Hooks reference</a></li>
+      <li><a href="https://code.claude.com/docs/en/plugins/cli-reference">Plugin CLI reference (plugin enable, disable, validate)</a></li>
+      <li><a href="https://code.claude.com/docs/en/skills">Skills</a></li>
       <li><a href="https://code.claude.com/docs/en/plugins/dependencies">Plugin dependencies</a></li>
       <li><a href="https://code.claude.com/docs/en/plugin-evals">Plugin evals</a></li>
       <li><a href="https://code.claude.com/docs/en/plugins/components">Add components to a plugin</a></li>
-      <li>Special Edition: UK NCSC and Swiss NCSC (BACS) reports, Nov 24, 2026</li>
-      <li><a href="https://www.theregister.com/2026/01/15/anthropics_claude_bug_cowork/">Special Edition: The Register on the Cowork file-upload finding, Jan 15, 2026</a></li>
-      <li><a href="https://safeguards.anthropic.com/2026/siren">Special Edition: Anthropic, Measuring and mitigating agent sandbox escape with Siren, Nov 24, 2026</a></li>
-      <li><a href="https://securityaffairs.com/204348/hacking/bsi-reviews-unproven-rsa-2048-cracking-claim.html">Special Edition: Security Affairs on the RSA-2048 claim, Nov 30, 2026</a></li>
-      <li><a href="https://saweis.net/posts/rsa-896.html">Special Edition: Stephen Weis, RSA-896, Sep 2026</a></li>
-      <li><a href="https://github.com/anthropics/formal-math/tree/main/lattices">Special Edition: Anthropic, lattice papers and Lean formalization</a></li>
-      <li><a href="https://cirg.org/statements/1/">Special Edition: CIRG statement on the lattice findings, Nov 30, 2026</a></li>
-      <li><a href="https://www.nextgov.com/cybersecurity/2026/12/anthropic-research-raises-questions-about-security-post-quantum-encryption/417476/">Special Edition: Nextgov/FCW on the lattice research, Dec 1, 2026</a></li>
-      <li><a href="https://www.theblock.co/news/ecosystems/2026-12-01-a-complete-nothingburger-anthropic-releases-lattice-cryptography-research-says-findings-pose-no-practical-threat-today-448218">Special Edition: The Block on the lattice research, Dec 1, 2026</a></li>
-      <li><a href="https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic/">Special Edition: BleepingComputer on the RSA scare, Dec 1, 2026</a></li>
-      <li><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Special Edition: Joint statement on transition to post-quantum cryptography, Dec 2, 2026</a></li>
-      <li><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">Special Edition: NIST, first 3 finalized post-quantum standards, Aug 13, 2024</a></li>
-      <li><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">Special Edition: Dario Amodei, We Must Pace the Frontier, Part 2, Nov 30, 2026</a></li>
-      <li><a href="https://support.claude.com/en/articles/13455879-use-cowork-on-team-and-enterprise-plans">Special Edition: Anthropic support, Use Cowork on Team and Enterprise plans</a></li>
-      <li><a href="https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories">Special Edition: Anthropic, Run Claude on premises via AWS AI Factories, Dec 2, 2026</a></li>
-      <li><a href="https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock">Special Edition: Claude Managed Agents for Amazon Bedrock, Dec 2, 2026</a></li>
-      <li><a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">Special Edition: Amazon, AWS and Anthropic extend partnership, Dec 2, 2026</a></li>
-      <li><a href="https://kpmg.com/us/en/media/news/q3-ai-pulse-2026.html">Special Edition: KPMG AI Quarterly Pulse, Q3 2026</a></li>
-      <li><a href="https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf">Special Edition: NAIC, AI Model Bulletin adoption map, as of Dec 3, 2026</a></li>
-      <li><a href="https://krell.asmdc.org/press-releases/20251013-governor-signs-bill-will-help-ensure-accountability-ai-harm">Special Edition: Asm. Krell on AB 316, Oct 13, 2025</a></li>
-      <li><a href="https://www.hsfkramer.com/insights/2026-02/new-york-court-finds-that-client-chats-with-claude-are-not-privileged">Special Edition: Herbert Smith Freehills Kramer on US v. Heppner, Feb 2026</a></li>
-      <li><a href="https://fred.stlouisfed.org/data/RAMPAIANTHROPIC">Special Edition: Ramp AI Index via FRED, updated Nov 11, 2026</a></li>
-      <li><a href="https://www.hpcwire.com/aiwire/2026/11/03/menlo-venturest-enterprise-ai-spending-hits-177b-up-5-4x-in-one-year-as-agents-take-over/">Special Edition: HPCwire on Menlo Ventures&#x27; 2026 report, Nov 3, 2026</a></li>
-      <li><a href="https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/">Special Edition: JetBrains Research, Aug 2026</a></li>
     </ul>
   </section>
 </div>
