@@ -138,6 +138,18 @@ same script within 24 hours reuses the same HeyGen video (the request carries an
 | `end_card.lines` | see file | End card text; first line is the title |
 | `layout.twin_width` / `twin_max_height` / `margin_px` | `0.30` / `0.50` / `40` | Twin size and corner margin when a video has slides |
 
+### Weekly Short from a long-form video
+
+**Long-form Short** runs every Thursday at 9:17 AM New York time. It takes the newest issue release
+with a rendered video and captions and no `short.json` yet (the next older one in a week with no new
+video; TEST renders are skipped), cuts the first 30 to 58 seconds of whole sentences after the opening
+and before the end card, fits it to a vertical 1080x1920 frame over a blurred copy so nothing is cropped,
+and uploads it **private** to the Side Of My Desk™ channel. It uploads only with that channel's own
+sign-in (`SOMD_YOUTUBE_REFRESH_TOKEN`, same OAuth client as `YOUTUBE_CLIENT_ID`/`SECRET`) and only when
+that sign-in's handle is `@sideofmydesk`, never with the @aiattheedge token. The cut is added to the
+draft release, and `short.json` marks the release done once the upload succeeds. Run it by hand with
+mode `render-only` to see a cut without uploading.
+
 ### Upload to YouTube
 
 After a render, **Render video** uploads the MP4 and captions to YouTube with the Data API when
