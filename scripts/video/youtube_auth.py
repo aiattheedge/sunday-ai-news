@@ -2,12 +2,18 @@
 
     python3 scripts/video/youtube_auth.py client_secret.json | gh secret set YOUTUBE_REFRESH_TOKEN -R aiattheedge/sunday-ai-news
 
-client_secret.json is the "Desktop app" OAuth client downloaded from Google Cloud. The script opens
+client_secret.json is the "Desktop app" OAuth client downloaded from Google Cloud. With --prompt in
+its place, the script asks for the client ID and secret instead (the secret isn't shown), for when
+they're kept in a password manager rather than a file:
+
+    python3 scripts/video/youtube_auth.py --prompt | gh secret set SOMD_YOUTUBE_REFRESH_TOKEN -R aiattheedge/sunday-ai-news
+ The script opens
 Google's consent page in your browser (pick the AI At The Edge channel), catches the reply on
 127.0.0.1, and writes only the refresh token to stdout, so it goes straight into the repo secret and
 never shows on screen. Everything else goes to stderr. Stdlib only.
 """
 import base64
+import getpass
 import hashlib
 import http.server
 import json
@@ -36,11 +42,22 @@ def load_client(path: str) -> dict:
     return client
 
 
+def prompt_client() -> dict:
+    """Client ID and secret typed in the terminal (pasted from a password manager); the secret isn't echoed."""
+    sys.stderr.write("OAuth client ID: ")
+    sys.stderr.flush()
+    client_id = sys.stdin.readline().strip()
+    client_secret = getpass.getpass("OAuth client secret (hidden): ").strip()
+    if not client_id.endswith(".apps.googleusercontent.com") or not client_secret:
+        raise SystemExit("That doesn't look like a Google OAuth client ID and secret.")
+    return {"client_id": client_id, "client_secret": client_secret}
+
+
 def main(argv) -> int:
     if len(argv) != 2:
         log(__doc__)
         return 2
-    client = load_client(argv[1])
+    client = prompt_client() if argv[1] == "--prompt" else load_client(argv[1])
     verifier = secrets.token_urlsafe(64)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
     state = secrets.token_urlsafe(16)
